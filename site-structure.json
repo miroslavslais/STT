@@ -1317,7 +1317,7 @@
         "desc": "Sousledné a nesousledné frézování, typy fréz, operace, strojní čas a frézky.",
         "href": "frezovani/index.html",
         "badge": "5 kapitol",
-        "status": "coming-soon"
+        "status": "ready"
       },
       {
         "id": "vrtani",
@@ -1417,7 +1417,7 @@
       },
       {
         "title": "Opotřebení a trvanlivost nástroje",
-        "desc": "Formy opotřebení, kritéria otupení a Taylorův vztah.",
+        "desc": "Formy opotřebení, kritéria otupení, Taylorův vztah a vliv řezných podmínek na trvanlivost.",
         "href": "opotrebeni-trvanlivost.html",
         "status": "ready",
         "badge": "2 interaktivní"
@@ -1478,21 +1478,24 @@
     "cards": [
       {
         "title": "Charakteristika frézování",
-        "desc": "Sousledné × nesousledné, obvodové × čelní frézování a přerušovaný řez.",
+        "desc": "Posuv na zub, šířka a úhel záběru, obvodové × čelní a sousledné × nesousledné frézování, přerušovaný řez.",
         "href": "charakteristika.html",
-        "status": "coming-soon"
+        "status": "ready",
+        "badge": "3 animace · 1 interaktivní"
       },
       {
         "title": "Typy fréz",
-        "desc": "Válcové, čelní, stopkové, kotoučové a tvarové frézy, frézovací hlavy s VBD.",
+        "desc": "Šroubovice, počet a rozteč zubů, stopkové frézy a jejich zakončení, frézy s VBD podle úhlu nastavení, válcové, kotoučové, úhlové a tvarové frézy.",
         "href": "frezy.html",
-        "status": "coming-soon"
+        "status": "ready",
+        "badge": "2 interaktivní"
       },
       {
         "title": "Frézovací operace",
-        "desc": "Rovinné plochy, drážky, osazení, tvarové plochy a víceosé frézování.",
+        "desc": "Rovinné plochy a dráhy frézy, osazení, drážky a trochoidní frézování, kapsy, zanoření a kontury.",
         "href": "operace.html",
-        "status": "coming-soon"
+        "status": "ready",
+        "badge": "2 animace"
       },
       {
         "title": "Výpočet strojního času",

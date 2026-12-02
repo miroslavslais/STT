@@ -285,31 +285,70 @@
     "title": "Dokončovací technologie",
     "written_hash": "6d9ebf0203804b2c27270becc7486c01ab71224773a8e5c14de349281c99eb43"
   },
+  "obrabeni/frezovani/charakteristika": {
+    "badge": true,
+    "category": "obrabeni",
+    "content_hash": "3fa02bc60dab14cfd7bcab6114fd7997106fe4c35c3ed02d64fee62aa7e5f53e",
+    "file": "obrabeni/frezovani/charakteristika.html",
+    "first_seen": "2026-12-02",
+    "hash_version": 2,
+    "last_changed": "2026-12-02",
+    "locked": false,
+    "note": "Animace posuvu na zub, interaktivní schéma šířky a úhlu záběru, obvodové × čelní a sousledné × nesousledné frézování a přerušovaný řez.",
+    "title": "Charakteristika frézování",
+    "written_hash": "f83f15e75ee51158e671e66ef110dd1fe0c3c1be4a1e7a66fae39010a9fa605c"
+  },
+  "obrabeni/frezovani/frezy": {
+    "badge": true,
+    "category": "obrabeni",
+    "content_hash": "3663ecd6f7337429b50e0caba96f2ca79d5db457c2b9f53c379d28398e5cd40b",
+    "file": "obrabeni/frezovani/frezy.html",
+    "first_seen": "2026-12-02",
+    "hash_version": 2,
+    "last_changed": "2026-12-02",
+    "locked": false,
+    "note": "Šroubovice, počet a rozteč zubů, interaktivní zakončení stopkových fréz, frézy s VBD podle úhlu nastavení s tloušťkou třísky a válcové, kotoučové, úhlové a tvarové frézy.",
+    "title": "Typy fréz",
+    "written_hash": "217b9e4fe8c520ef8c68889d1eae230cb9cb3bfc87a19af7a27973e9b5a5c8da"
+  },
   "obrabeni/frezovani/index": {
     "badge": true,
     "category": "obrabeni",
-    "content_hash": "c3728684b2d27b5e32b28c67485b925f4be2bf773d5f849793fb1c27f9a7cf54",
+    "content_hash": "ec87b559b3da0c7b31195c41e7c6a0007ade4951b01397f5b418683f29ed7cf7",
     "file": "obrabeni/frezovani/index.html",
     "first_seen": "2026-11-09",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-02",
     "locked": false,
     "note": "Rozcestník skupiny s kapitolami o charakteristice frézování, typech fréz, operacích, strojním čase a frézkách.",
     "title": "Frézování",
-    "written_hash": "483609e850c44b3d22bdd0151142ed19ef9ef89564fed852ae74b99ef9c72c2e"
+    "written_hash": "b6d34e65216e20bb86acb833e72a44fc04e348a2d91c92b08881ae0d2b6bf4ea"
+  },
+  "obrabeni/frezovani/operace": {
+    "badge": true,
+    "category": "obrabeni",
+    "content_hash": "b02f663c7d55f9bf591d474b4fb9862ce62d9358e051ed54f7ffaa3b78dd80d1",
+    "file": "obrabeni/frezovani/operace.html",
+    "first_seen": "2026-12-02",
+    "hash_version": 2,
+    "last_changed": "2026-12-02",
+    "locked": false,
+    "note": "Dráhy frézy u rovinných ploch, výjezd zubu z obrobku, osazení, animace plné drážky × trochoidního frézování a zanoření kolmo, po rampě a po spirále, najetí na konturu a vnější × vnitřní kontura.",
+    "title": "Frézovací operace",
+    "written_hash": "1dca3209355082f564a1adfe163db6b0daa385bb8130e6f302bd6c72baf1967c"
   },
   "obrabeni/index": {
     "badge": true,
     "category": "obrabeni",
-    "content_hash": "022bcbe4b148186d109ab5fa433f39be91228b58e3249a4f616f0513e31d7cc3",
+    "content_hash": "b637509e11343d82a5c2eed3f8acf2c8dd02d486ede4bd6ff00da1fdba239cbc",
     "file": "obrabeni/index.html",
     "first_seen": "2026-11-09",
     "hash_version": 2,
-    "last_changed": "2026-11-24",
+    "last_changed": "2026-12-02",
     "locked": false,
     "note": "Rozcestník nové kapitoly s deseti skupinami od základů obrábění po výrobu závitů a ozubených kol.",
     "title": "Obrábění",
-    "written_hash": "5f81d759cbf773e336aaae897c1f958f70a60139f9509eaaaf41f1da51998f4d"
+    "written_hash": "bdc395d4f07f3767910183cdd82a064f356a1d58c7b7ebf38e5b25b5629d6fde"
   },
   "obrabeni/nekonvencni/index": {
     "badge": true,
@@ -392,28 +431,28 @@
   "obrabeni/zaklady/index": {
     "badge": true,
     "category": "obrabeni",
-    "content_hash": "0633647efe278564d7b1f747aeb1a2ec0e2ea578159bd5b519b7a0a7df9e4bd0",
+    "content_hash": "6c89a1e6fc584f8c55041cbeff66e418e5026ee5d2d23ddb512607424278d401",
     "file": "obrabeni/zaklady/index.html",
     "first_seen": "2026-11-09",
     "hash_version": 2,
-    "last_changed": "2026-11-17",
+    "last_changed": "2026-12-02",
     "locked": false,
     "note": "Zpřístupněna kapitola Geometrie břitu.",
     "title": "Základy obrábění",
-    "written_hash": "845c83b71c03235a643b45b4137fe5299b11fb2a9f1d447537af37aea2b64dbc"
+    "written_hash": "ffee1677b4cc374601473cf6941a2bac91f3c26b7435e509dfd43f4929e24f1e"
   },
   "obrabeni/zaklady/nastrojove-materialy": {
     "badge": true,
     "category": "obrabeni",
-    "content_hash": "2acc37a377a64800a2528250af906231cb4538a2e0066d0fe8fd9ac6ec6d6082",
+    "content_hash": "fc6738c7b2fc3733a3c4cc24529f8cb4147346192b6e0dde92e7092df1335be4",
     "file": "obrabeni/zaklady/nastrojove-materialy.html",
     "first_seen": "2026-11-09",
     "hash_version": 2,
-    "last_changed": "2026-11-17",
+    "last_changed": "2026-12-02",
     "locked": false,
     "note": "Klikací diagram tvrdosti a houževnatosti, rychlořezná ocel, slinuté karbidy, cermety, keramika, KNB a PKD, teplotní odolnost a povlakování PVD a CVD se schématy komor, principu a pokrytí tvaru.",
     "title": "Nástrojové materiály",
-    "written_hash": "6256dd4ac478da99e237a8ef02faec3ab539b399035224b640a17b791946f5cc"
+    "written_hash": "43677b3fd189492078cb9f83dc8e0a5dea11a2b2dee300006a092026f2becab4"
   },
   "obrabeni/zaklady/obrobitelnost": {
     "badge": true,
@@ -431,15 +470,15 @@
   "obrabeni/zaklady/opotrebeni-trvanlivost": {
     "badge": true,
     "category": "obrabeni",
-    "content_hash": "7035d16304cb466157d8b138b43a42cd5361601676db26389de97d87ed50a2e9",
+    "content_hash": "54e8f5e23f103b694d700ecf549cc455ab903f63f4603a6ba06f719f15d2f4e3",
     "file": "obrabeni/zaklady/opotrebeni-trvanlivost.html",
     "first_seen": "2026-11-17",
     "hash_version": 2,
-    "last_changed": "2026-11-17",
+    "last_changed": "2026-12-02",
     "locked": false,
     "note": "Mechanismy opotřebení, klikací řez opotřebeným břitem s kótami VB a KT, kritéria otupení, průběh opotřebení a interaktivní Taylorův vztah.",
     "title": "Opotřebení a trvanlivost nástroje",
-    "written_hash": "f902e4bbb486aadb92539aa1e1a32a80be9603b5853ea8b36befce355149763e"
+    "written_hash": "b293165d9bfa12563e4f3de739acd9a52c3b59eb15cda3e56907bf782c1022a3"
   },
   "obrabeni/zaklady/princip-rozdeleni": {
     "badge": true,
@@ -496,15 +535,15 @@
   "obrabeni/zavity/frezovani-brouseni": {
     "badge": true,
     "category": "obrabeni",
-    "content_hash": "0d0a361d43566f61489c4ad8e77c27a3d3aa0f87e02fe6ab996da99e78fb7ba8",
+    "content_hash": "b1e8e11b28978b7e86ad08bb1cdd007a5440b0145142e739db177471953f4524",
     "file": "obrabeni/zavity/frezovani-brouseni.html",
     "first_seen": "2026-11-24",
     "hash_version": 2,
-    "last_changed": "2026-11-24",
+    "last_changed": "2026-12-02",
     "locked": false,
     "note": "Animace frézování vícezubou a cirkulární závitovou frézou, sousledné a nesousledné frézování, animace okružního frézování a broušení jednoprofilovým kotoučem.",
     "title": "Frézování a broušení závitů",
-    "written_hash": "c1a2a7cb8974006f15533c491f503ac6e3872234978a072edd1c438d8cdbaa59"
+    "written_hash": "3b75183e70969088649a513b537d53dfb261f0db6ff8b866a61760f10506ae80"
   },
   "obrabeni/zavity/geometrie-druhy": {
     "badge": true,
