@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 216" role="img" aria-label="Schéma struktury duplexní oceli s ostrůvky austenitu ve feritu a magnet, který ocel přitahuje">
+  <rect x="0" y="0" width="360" height="216" fill="#8fa3b5"/>
+  <!-- ostrůvky austenitu ve feritické matrici -->
+  <g fill="#e8c9a8" stroke="#b98d63" stroke-width="1.2">
+    <rect x="8" y="96" width="92" height="24" rx="12"/><rect x="120" y="96" width="70" height="24" rx="12"/><rect x="210" y="96" width="108" height="24" rx="12"/>
+    <rect x="34" y="136" width="84" height="24" rx="12"/><rect x="138" y="136" width="110" height="24" rx="12"/><rect x="268" y="136" width="80" height="24" rx="12"/>
+    <rect x="14" y="176" width="116" height="24" rx="12"/><rect x="150" y="176" width="78" height="24" rx="12"/><rect x="248" y="176" width="100" height="24" rx="12"/>
+  </g>
+  <!-- světlý pruh pro magnet -->
+  <rect x="0" y="0" width="360" height="80" fill="#f6f1e8"/>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 8;0 0" dur="2.4s" repeatCount="indefinite"/>
+    <!-- podkovový magnet, póly dolů -->
+    <path d="M150 62 V30 A30 30 0 0 1 210 30 V62 H192 V30 A12 12 0 0 0 168 30 V62 Z" fill="#b0561f" stroke="#7a3a12" stroke-width="1.5"/>
+    <rect x="150" y="54" width="18" height="12" fill="#c9cfd5" stroke="#6f7479" stroke-width="1.2"/>
+    <rect x="192" y="54" width="18" height="12" fill="#c9cfd5" stroke="#6f7479" stroke-width="1.2"/>
+  </g>
+  <g stroke="#b0561f" stroke-width="2" stroke-dasharray="3 4" fill="none">
+    <path d="M159 70 V90"/><path d="M201 70 V90"/>
+  </g>
+</svg>

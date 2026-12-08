@@ -1499,9 +1499,10 @@
       },
       {
         "title": "Výpočet strojního času",
-        "desc": "Posuv na zub a minutový posuv, náběh a přeběh, řešený příklad.",
+        "desc": "Posuv na zub, posuv na otáčku a minutový posuv, dráha frézy při čelním frézování, řešený příklad.",
         "href": "strojni-cas.html",
-        "status": "coming-soon"
+        "status": "ready",
+        "badge": "1 animace · 1 interaktivní"
       },
       {
         "title": "Frézky",

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 216" role="img" aria-label="Magnet přitahuje ocelovou konzervu, hliníkovou plechovku vedle nepřitahuje">
+  <rect x="0" y="0" width="360" height="216" fill="#f6f1e8"/>
+  <!-- podkovový magnet nad konzervou, póly dolů -->
+  <path d="M70 70 V46 A40 40 0 0 1 150 46 V70 H126 V46 A16 16 0 0 0 94 46 V70 Z" fill="#b0561f" stroke="#7a3a12" stroke-width="1.5"/>
+  <rect x="70" y="66" width="24" height="12" fill="#c9cfd5" stroke="#6f7479" stroke-width="1.2"/>
+  <rect x="126" y="66" width="24" height="12" fill="#c9cfd5" stroke="#6f7479" stroke-width="1.2"/>
+  <!-- ocelová konzerva: přitahuje se k pólům -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -44;0 -44;0 0" keyTimes="0;0.35;0.75;1" dur="3.2s" repeatCount="indefinite"/>
+    <rect x="66" y="124" width="88" height="70" rx="6" fill="#8f969c" stroke="#5c5346" stroke-width="1.5"/>
+    <line x1="66" y1="134" x2="154" y2="134" stroke="#5c5346"/><line x1="66" y1="184" x2="154" y2="184" stroke="#5c5346"/>
+  </g>
+  <!-- hliníková plechovka: zůstává stát -->
+  <rect x="234" y="104" width="64" height="90" rx="10" fill="#c9cfd5" stroke="#5c5346" stroke-width="1.5"/>
+  <line x1="234" y1="116" x2="298" y2="116" stroke="#5c5346"/>
+  <line x1="0" y1="194" x2="360" y2="194" stroke="#cdbfa9" stroke-width="2"/>
+</svg>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Výpočet strojního času | STT</title>
+<meta name="description" content="Výpočet strojního času při čelním frézování: posuv na zub, posuv na otáčku a minutový posuv, dráha frézy s náběhem, průměrem frézy a přeběhem a řešený příklad krok za krokem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23fbf8f3'/%3E%3Ctext x='12' y='17' font-family='Georgia,serif' font-size='12' font-weight='700' fill='%23b0561f' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="4c272434-8fc9-49a9-9a2c-b3e710506cae"></script>
+<style>
+/* Layout: jeden sloupec max 1180 px, tmavé téma (záměrně jen tmavé — promítání ve výuce), akcent kapitoly Obrábění */
+:root{
+  --bg:#080b12; --card:#0d121a; --deep:#0a0e15; --line:#263040; --line2:#232c39;
+  --fg:#eaf2fa; --muted:#aebfcf; --dim:#8296a8; --acc:#93b5d3;
+  --f-disp:'Quicksand',system-ui,sans-serif; --f-body:'IBM Plex Sans',system-ui,sans-serif;
+  color-scheme:dark;
+}
+html,body{background:var(--bg);color:var(--fg);margin:0}
+body{font-family:var(--f-body)}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--acc)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.nav{position:fixed;top:16px;right:16px;z-index:20;width:220px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.3);overflow:hidden;max-height:48px;transition:max-height .22s ease}
+.nav:hover,.nav:focus-within{max-height:600px}
+.nav-btn{height:48px;display:flex;align-items:center;justify-content:center;gap:5px;flex-direction:column;cursor:pointer}
+.nav-btn span{width:20px;height:2px;background:#a9bccd;border-radius:1px}
+.nav-list{display:flex;flex-direction:column;border-top:1px solid var(--line2)}
+.nav-list a{padding:12px 18px;font-family:var(--f-disp);font-weight:600;font-size:14px}
+.nav-list a:hover{background:var(--bg)}
+.back{position:fixed;top:16px;left:16px;z-index:20;display:flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-family:var(--f-disp);font-size:14px;font-weight:600}
+.page{padding:96px 48px 80px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column}
+.eyebrow{font-family:var(--f-disp);font-weight:600;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+h1{font-family:var(--f-disp);font-weight:700;font-size:38px;line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h2{font-family:var(--f-disp);font-weight:700;font-size:26px;margin:56px 0 14px;text-wrap:balance}
+h3{font-family:var(--f-disp);font-weight:700;font-size:20px;margin:28px 0 12px}
+.lead{font-size:18px;line-height:1.6;color:var(--muted);margin:0;max-width:820px}
+p.t{font-size:16.5px;line-height:1.7;color:var(--muted);margin:0 0 14px;max-width:820px}
+p.t b{color:var(--fg);font-weight:600}
+.link{color:var(--acc);border-bottom:1px solid #3f5568}
+.grid2{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0 18px}
+.grid3{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0 18px}
+.grid4{display:grid;gap:18px;grid-template-columns:repeat(4,minmax(0,1fr));margin:6px 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;min-width:0}
+.ct{font-family:var(--f-disp);font-weight:700;font-size:19px;margin:0 0 8px}
+.card p{font-size:15.5px;line-height:1.65;color:var(--muted);margin:0}
+.card p+p{margin-top:8px}
+.card p b{color:var(--fg);font-weight:600}
+.pic{display:block;width:100%;background:var(--deep);border-radius:12px;margin:0 0 14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin:6px 0 18px}
+.panel-k{font-family:var(--f-disp);font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+.panel-t{font-family:var(--f-disp);font-weight:700;font-size:20px}
+.panel-s{font-size:14px;color:var(--dim);margin:4px 0 14px}
+.head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:9px 16px;border-radius:999px;font-family:var(--f-disp);font-weight:600;font-size:14.5px;cursor:pointer;background:var(--card);color:var(--fg);border:1px solid var(--line)}
+.btn:hover{border-color:var(--acc)}
+.btn[aria-pressed="true"]{background:var(--acc);color:var(--card);border-color:var(--acc)}
+.svgbox{border-radius:14px;overflow:hidden}
+.svgbox svg{display:block;width:100%;background:var(--deep)}
+.step{background:var(--deep);border:1px solid var(--line2);border-radius:14px;padding:14px 18px;margin-top:14px}
+.step-t{font-family:var(--f-disp);font-weight:700;font-size:18px;color:var(--acc);margin-bottom:6px}
+.step p{font-size:15.5px;line-height:1.65;color:var(--fg);margin:0}
+.step p+p{margin-top:4px}
+.step p b{color:var(--acc);font-weight:600}
+.hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
+.partner{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:2px}
+.partner-k{font-family:var(--f-disp);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.partner-l{display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.partner-l:hover{border-color:var(--acc)}
+.partner-l svg,.partner-l img{display:block;width:170px;height:auto}
+.pcard{display:flex;align-items:center;gap:24px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin-top:40px;max-width:820px}
+.pcard p{font-size:15.5px;line-height:1.65;color:var(--muted);margin:0}
+.eq{font-family:var(--f-disp);font-weight:700;font-size:20px;color:var(--fg);background:var(--deep);border:1px solid var(--line2);border-top:4px solid var(--acc);border-radius:14px;padding:14px 18px;margin:18px 0;text-align:center;max-width:820px;box-sizing:border-box}
+.info{font-size:15.5px;line-height:1.65;color:var(--fg);margin:14px 0 0;min-height:26px}
+.lbl{cursor:pointer}
+.lbl rect{fill:var(--card);stroke:#4a5768;stroke-width:1.5}
+.lbl.on rect{stroke:var(--acc);stroke-width:2.5}
+.lbl text{fill:var(--fg);font:600 14px var(--f-body)}
+.readout{display:grid;grid-template-columns:260px 1fr;gap:18px;margin-top:14px;align-items:start}
+.ro-k{font-size:14px;color:var(--dim);margin-bottom:4px}
+.ro-v{font-family:var(--f-disp);font-weight:700;font-size:20px;color:var(--acc)}
+.ro-p{font-size:15.5px;line-height:1.65;color:var(--fg)}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:15.5px;line-height:1.55}
+.tbl{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:6px 0 0}
+th{background:var(--deep);font-family:var(--f-disp);font-size:16px;text-align:left;padding:12px 20px;color:var(--fg)}
+td{vertical-align:top;padding:12px 20px;color:var(--muted);border-top:1px solid var(--line2)}
+td.k{color:var(--fg);font-weight:600}
+th+th,td+td{border-left:1px solid var(--line2)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.3}
+.fr>span{padding:0 4px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.fr>span:last-child{padding-top:2px}
+.step p{line-height:2.4}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:disabled:hover{border-color:var(--line)}
+</style>
+</head>
+<body data-first-seen="2026-12-08">
+<nav class="nav" aria-label="Kapitoly">
+  <div class="nav-btn" tabindex="0" aria-label="Menu"><span></span><span></span><span></span></div>
+  <div class="nav-list" id="navList"></div>
+</nav>
+<a class="back" href="index.html">← Zpět na Frézování</a>
+
+<main class="page"><div class="wrap">
+  <div class="hdr"><div>
+    <div class="eyebrow">Frézování</div>
+    <h1>Výpočet strojního času</h1>
+  </div>
+  <div class="partner"><div class="partner-k">Odborný partner</div><a class="partner-l" href="https://cuttingtools.ceratizit.com/cz/cs.html" target="_blank" rel="noopener" aria-label="CERATIZIT — řezné nástroje" title="CERATIZIT — řezné nástroje"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 351.5 77.96" aria-hidden="true"><polygon fill="#e42613" points="60.15 31.52 86.85 77.75 89.77 77.75 63.14 31.63 63.08 31.52 60.15 31.52"/><polygon fill="#e42613" points="55.35 31.52 82.04 77.75 84.96 77.75 58.34 31.63 58.27 31.52 55.35 31.52"/><polygon fill="#e42613" points="50.52 31.52 77.21 77.75 80.13 77.75 53.51 31.63 53.44 31.52 50.52 31.52"/><polygon fill="#e42613" points="65.06 65 72.4 77.75 75.33 77.75 66.5 62.5 65.06 65"/><polygon fill="#e42613" points="62.64 69.19 67.54 77.64 67.6 77.75 70.49 77.75 64.11 66.65 62.64 69.19"/><polygon fill="#e42613" points="60.25 73.37 62.7 77.63 62.76 77.75 65.69 77.75 61.7 70.84 60.25 73.37"/><polygon fill="#e42613" points="57.71 77.75 60.86 77.75 59.28 74.99 57.71 77.75"/><polygon fill="#5e5e5d" points="0 77.75 53.29 77.75 59.68 66.7 59.87 66.36 25.54 66.36 16.05 49.94 0 77.75"/><polygon fill="#5e5e5d" points="44.9 0 18.3 46.02 18.24 46.13 24.83 57.51 42 27.77 60.95 27.77 44.9 0"/><path fill="#e42613" d="M351.5,31.93v4.63h-5V58.09h-5.12V36.56h-5V31.93Zm-34.17,0h5.18V58.09h-5.18ZM302.67,58.09H286.11V53.58L296.56,36.8h-9.7V31.93h15.57V36.1L291.8,53.23h10.87ZM266.83,31.93H272V58.09h-5.18Zm-14.23,0v4.63h-5V58.09h-5.11V36.56h-5V31.93ZM208.87,52.59l-2,5.5h-5.35l10.23-26.16h4.42l10.11,26.16h-5.53l-2.09-5.5ZM217,47.73l-3.14-8.39-3.2,8.39ZM177.23,58.09h-5.17V31.93h6.27a27.63,27.63,0,0,1,4.48.24,9.62,9.62,0,0,1,2.5.63,8.31,8.31,0,0,1,2.91,12.44,7.63,7.63,0,0,1-4.6,2.67l6.57,10.18H184l-6.8-12.15Zm0-13.43h1.16a8.44,8.44,0,0,0,4.77-1.15,3.77,3.77,0,0,0,1.63-3.24,3.48,3.48,0,0,0-1.39-3.07,7,7,0,0,0-4.25-1h-1.92ZM155.94,58.09H141.7V31.93h14.24v4.63h-9.18v5.91h9.18V47h-9.18v6.42h9.18Zm-29.49-18.4h-6.28a7.59,7.59,0,0,0-2.67-2.26,8.48,8.48,0,0,0-6.57-.17A8.17,8.17,0,0,0,108.38,39a8.38,8.38,0,0,0-1.8,2.72,8.66,8.66,0,0,0-.65,3.19,8.21,8.21,0,0,0,2.33,6,7.68,7.68,0,0,0,5.7,2.43,8.59,8.59,0,0,0,3.49-.69,5.87,5.87,0,0,0,2.49-2.08h6.34a13.56,13.56,0,0,1-4.94,6,13.89,13.89,0,0,1-12.79.87A13.19,13.19,0,0,1,104,54.1a12.46,12.46,0,0,1-2.56-4.23,14.33,14.33,0,0,1-.87-5,12.89,12.89,0,0,1,1-5.15,13.6,13.6,0,0,1,3.07-4.46A13.38,13.38,0,0,1,114,31.41a13.47,13.47,0,0,1,7.44,2,14.91,14.91,0,0,1,5,6.26"/><path fill="#5e5e5d" d="M195.42,69.83a3.76,3.76,0,0,0-.84-.94,3.44,3.44,0,0,0-2.19-.76,3.91,3.91,0,1,0,2.26,7.11,3,3,0,0,0,1.17-1.73h-4.25V71.67h6.91a6.78,6.78,0,0,1-.51,2.86A6.08,6.08,0,0,1,192.4,78,5.93,5.93,0,1,1,198,69.83Z"/><path fill="#5e5e5d" d="M206.1,66.33h3.45a5.77,5.77,0,0,1,3.41.72,4,4,0,0,1,.84,5.23,3,3,0,0,1-1.89,1.24l2.55,4.22h-2.41L209,72.44h.45a3.55,3.55,0,0,0,2-.42,2.13,2.13,0,0,0,.73-1.67,2,2,0,0,0-.85-1.65,3.06,3.06,0,0,0-1.62-.35H208.4v9.39h-2.3Z"/><path fill="#5e5e5d" d="M223.7,72a3.7,3.7,0,1,0,3.7-3.91A3.75,3.75,0,0,0,223.7,72Zm-2.3.09a6,6,0,1,1,6,5.83,5.87,5.87,0,0,1-6-5.83Z"/><path fill="#5e5e5d" d="M243.37,66.33v7a3.4,3.4,0,0,0,.32,1.72,1.67,1.67,0,0,0,1.54.87,1.65,1.65,0,0,0,1.53-.82,3.37,3.37,0,0,0,.32-1.77v-7h2.3v7c0,1.69-.32,2.71-1.2,3.51a4.1,4.1,0,0,1-2.93,1.1,4.26,4.26,0,0,1-3-1.1,4.16,4.16,0,0,1-1.2-3.51v-7Z"/><path fill="#5e5e5d" d="M259.92,71.8h1.36a3,3,0,0,0,1.49-.29,1.55,1.55,0,0,0,.76-1.45,1.49,1.49,0,0,0-.79-1.42,3.18,3.18,0,0,0-1.56-.29h-1.26Zm1.16-5.47c1.93,0,2.7.27,3.36.78A3.78,3.78,0,0,1,265.73,70a3.86,3.86,0,0,1-1.2,2.89,4.42,4.42,0,0,1-3.21.9h-1.4v3.92h-2.3V66.33Z"/><rect fill="#5e5e5d" x="274.24" y="70.93" width="77.2" height="2.55"/><polygon fill="#5e5e5d" points="177.85 70.92 102.4 70.92 103.88 73.47 177.85 73.47 177.85 70.92"/></svg></a></div></div>
+  <p class="lead">Strojní čas frézování se počítá z&nbsp;dráhy frézy a&nbsp;minutového posuvu. Stránka uvádí vztah mezi posuvem na zub, posuvem na otáčku a&nbsp;minutovým posuvem, dráhu frézy při čelním frézování a&nbsp;řešený příklad.</p>
+
+  <h2>Posuvy při frézování</h2>
+  <p class="t">Otáčky frézy se počítají ze&nbsp;zvolené řezné rychlosti a&nbsp;průměru frézy D stejně jako u&nbsp;soustružení (<a class="link" href="../zaklady/rezne-podminky.html">Řezné podmínky a&nbsp;síly</a>).</p>
+  <div class="eq">n = <span class="fr"><span>1&nbsp;000 · v<sub>c</sub></span><span>π · D</span></span> &nbsp;[ot/min] &nbsp;&nbsp; v<sub>c</sub> [m/min], D [mm]</div>
+  <p class="t">Fréza má z&nbsp;zubů. Každý zub odebere za otáčku jednu třísku, jejíž tloušťku určuje posuv na zub (<a class="link" href="charakteristika.html">Charakteristika frézování</a>). Z&nbsp;posuvu na zub se odvozují další dva posuvy.</p>
+  <div class="grid3">
+    <div class="card"><div class="ct">Posuv na zub f<sub>z</sub></div><p>Dráha, o&nbsp;kterou se fréza posune vůči obrobku, zatímco se pootočí o&nbsp;jednu zubovou rozteč. Jednotka mm. Volí se podle materiálu obrobku a&nbsp;nástroje, obvykle podle doporučení výrobce nástroje.</p></div>
+    <div class="card"><div class="ct">Posuv na otáčku f</div><p>Dráha, o&nbsp;kterou se fréza posune vůči obrobku za jednu otáčku. Za otáčku projde místem řezu všech z&nbsp;zubů: f&nbsp;=&nbsp;f<sub>z</sub>&nbsp;·&nbsp;z. Jednotka mm/ot.</p></div>
+    <div class="card"><div class="ct">Minutový posuv v<sub>f</sub></div><p>Rychlost posuvového pohybu, dráha frézy vůči obrobku za jednu minutu: v<sub>f</sub>&nbsp;=&nbsp;f&nbsp;·&nbsp;n. Jednotka mm/min. Tato hodnota se nastavuje na stroji.</p></div>
+  </div>
+  <div class="eq">v<sub>f</sub> = f<sub>z</sub> · z · n &nbsp;[mm/min]</div>
+  <p class="t">Při stejném posuvu na zub a&nbsp;stejných otáčkách roste minutový posuv s&nbsp;počtem zubů. Každý zub odebírá stejně silnou třísku, fréza s&nbsp;více zuby se však posouvá rychleji a&nbsp;plochu obrobí za kratší čas.</p>
+
+  <h2>Dráha frézy při čelním frézování</h2>
+  <p class="t">Při čelním frézování se fréza posouvá podél obráběné plochy. Na začátku stojí celá mimo obrobek, aby do materiálu vnikla už pracovním posuvem. Čelo frézy odebírá materiál obloukem, obrobená plocha proto končí půlkruhem. Aby byla plocha obrobená celá a&nbsp;fréza ji opustila, musí střed frézy přejet za konec plochy o&nbsp;poloměr D&nbsp;/&nbsp;2 a&nbsp;ještě o&nbsp;přeběh. Stejná vzdálenost D&nbsp;/&nbsp;2 připadá na začátek dráhy. Dráha frézy se proto prodlužuje o&nbsp;celý průměr D.</p>
+  <div class="eq">L = l + l<sub>n</sub> + D + l<sub>p</sub> &nbsp;[mm]</div>
+  <div class="grid4">
+    <div class="card"><div class="ct">Délka plochy l</div><p>Délka obráběné plochy podle výkresu, měřená ve&nbsp;směru posuvu.</p></div>
+    <div class="card"><div class="ct">Náběh l<sub>n</sub></div><p>Vzdálenost mezi frézou a&nbsp;obrobkem na začátku posuvu. Fréza se k&nbsp;obrobku přibližuje pracovním posuvem.</p></div>
+    <div class="card"><div class="ct">Průměr frézy D</div><p>Dvakrát D&nbsp;/&nbsp;2: střed frézy dojede k&nbsp;okraji plochy až po&nbsp;D&nbsp;/&nbsp;2 od prvního dotyku a&nbsp;za koncem plochy ujede D&nbsp;/&nbsp;2, než fréza obrobek opustí.</p></div>
+    <div class="card"><div class="ct">Přeběh l<sub>p</sub></div><p>Vzdálenost, o&nbsp;kterou fréza vyjede za obrobek poté, co ho celá opustila.</p></div>
+  </div>
+
+  <div class="panel">
+    <div class="head-row">
+      <div>
+        <div class="panel-k">Animace</div>
+        <div class="panel-t">Dráha frézy při čelním frézování</div>
+        <div class="panel-s" style="margin-bottom:0">Pohled shora, rozměry z&nbsp;řešeného příkladu. Šedě obráběná plocha, světle modře obrobená část, čárkovaně dráha středu frézy. Klikni na popisek kóty.</div>
+      </div>
+      <div class="btns"><button class="btn" id="aBtn" aria-pressed="true">Zastavit</button></div>
+    </div>
+    <div class="svgbox"><svg id="svgL" viewBox="0 0 1000 400" role="img" aria-label="Čelní fréza Ø63 mm přejíždí plochu délky 200 mm, kóty náběhu, dvou polovin průměru frézy, délky plochy, přeběhu a celkové dráhy"></svg></div>
+    <div class="readout">
+      <div><div class="ro-k">Dráha středu frézy</div><div class="ro-v" id="aDist"></div></div>
+      <div><div class="ro-k">Úsek dráhy</div><div class="ro-p" id="aPhase"></div></div>
+    </div>
+    <p class="info" id="infoL"></p>
+  </div>
+
+  <h2>Strojní čas</h2>
+  <p class="t">Strojní čas t<sub>h</sub> je doba, po kterou fréza koná posuvový pohyb. Za minutu urazí dráhu v<sub>f</sub>. Při větším přídavku se plocha frézuje ve&nbsp;více vrstvách. Počet třísek i&nbsp;je počet průchodů frézy po&nbsp;téže dráze.</p>
+  <div class="eq">t<sub>h</sub> = <span class="fr"><span>L · i</span><span>v<sub>f</sub></span></span> &nbsp;[min] &nbsp;&nbsp; L [mm], v<sub>f</sub> [mm/min]</div>
+
+  <h2>Řešený příklad</h2>
+  <p class="t">Rovinná plocha délky 200&nbsp;mm a&nbsp;šířky 50&nbsp;mm se frézuje jednou drahou čelní frézou 45° s&nbsp;VBD. Materiál je nástrojová ocel 1.2379 (X155CrMoV12-1, ČSN 19&nbsp;573) v&nbsp;žíhaném stavu. Přídavek se odebere jedním hrubovacím a&nbsp;jedním dokončovacím průchodem. Řezné podmínky jsou převzaty ze&nbsp;zkoušek na tomto materiálu.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Zadáno</th><th>Hrubování</th><th>Dokončování</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Řezná rychlost v<sub>c</sub></td><td>180&nbsp;m/min</td><td>240&nbsp;m/min</td></tr>
+      <tr><td class="k">Posuv na zub f<sub>z</sub></td><td>0,20&nbsp;mm</td><td>0,15&nbsp;mm</td></tr>
+      <tr><td class="k">Hloubka řezu a<sub>p</sub></td><td>2,5&nbsp;mm</td><td>0,5&nbsp;mm</td></tr>
+      <tr><td class="k">Šířka záběru a<sub>e</sub></td><td colspan="2">50&nbsp;mm (celá šířka plochy)</td></tr>
+      <tr><td class="k">Fréza</td><td colspan="2">D&nbsp;=&nbsp;63&nbsp;mm, z&nbsp;=&nbsp;7</td></tr>
+      <tr><td class="k">Délka plochy l</td><td colspan="2">200&nbsp;mm</td></tr>
+      <tr><td class="k">Náběh l<sub>n</sub> / přeběh l<sub>p</sub></td><td colspan="2">5&nbsp;mm / 5&nbsp;mm</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="panel" style="margin-top:22px">
+    <div class="head-row">
+      <div>
+        <div class="panel-k">Interaktivní</div>
+        <div class="panel-t">Výpočet krok za krokem</div>
+        <div class="panel-s" style="margin-bottom:0">Tlačítkem odkrývej kroky výpočtu.</div>
+      </div>
+      <div class="btns"><button class="btn" id="exPrev">Předchozí krok</button><button class="btn" id="exNext">Další krok</button><button class="btn" id="exAll">Zobrazit vše</button></div>
+    </div>
+    <div id="exSteps">
+      <div class="step"><div class="step-t">1. Dráha frézy</div>
+        <p>L = l + l<sub>n</sub> + D + l<sub>p</sub> = 200 + 5 + 63 + 5 = <b>273&nbsp;mm</b></p>
+        <p>Dráha je pro hrubování i&nbsp;dokončování stejná. Každý průchod odebere jednu vrstvu, proto i&nbsp;=&nbsp;1.</p></div>
+      <div class="step"><div class="step-t">2. Otáčky pro hrubování</div>
+        <p>n<sub>1</sub> = <span class="fr"><span>1000 · v<sub>c</sub></span><span>π · D</span></span> = <span class="fr"><span>1000 · 180</span><span>π · 63</span></span> = 909,5 → <b>909&nbsp;ot/min</b></p>
+        <p>Otáčky se zaokrouhlují dolů na celé číslo. Skutečná řezná rychlost pak zvolenou hodnotu nepřekročí.</p></div>
+      <div class="step"><div class="step-t">3. Minutový posuv pro hrubování</div>
+        <p>f<sub>1</sub> = f<sub>z</sub> · z = 0,20 · 7 = 1,4&nbsp;mm/ot</p>
+        <p>v<sub>f1</sub> = f<sub>1</sub> · n<sub>1</sub> = 1,4 · 909 = 1272,6 → <b>1273&nbsp;mm/min</b></p></div>
+      <div class="step"><div class="step-t">4. Strojní čas hrubování</div>
+        <p>t<sub>h1</sub> = <span class="fr"><span>L · i</span><span>v<sub>f1</sub></span></span> = <span class="fr"><span>273 · 1</span><span>1273</span></span> = 0,2145&nbsp;min = <b>12,87&nbsp;s</b></p></div>
+      <div class="step"><div class="step-t">5. Otáčky a&nbsp;minutový posuv pro dokončování</div>
+        <p>n<sub>2</sub> = <span class="fr"><span>1000 · 240</span><span>π · 63</span></span> = 1212,6 → <b>1212&nbsp;ot/min</b></p>
+        <p>f<sub>2</sub> = 0,15 · 7 = 1,05&nbsp;mm/ot</p>
+        <p>v<sub>f2</sub> = 1,05 · 1212 = 1272,6 → <b>1273&nbsp;mm/min</b></p></div>
+      <div class="step"><div class="step-t">6. Strojní čas dokončování</div>
+        <p>t<sub>h2</sub> = <span class="fr"><span>273 · 1</span><span>1273</span></span> = 0,2145&nbsp;min = <b>12,87&nbsp;s</b></p>
+        <p>Dokončuje se vyšší řeznou rychlostí a&nbsp;menším posuvem na zub. Vyšší otáčky vyrovnaly menší posuv na otáčku a&nbsp;minutový posuv vyšel stejný jako při hrubování.</p></div>
+      <div class="step"><div class="step-t">7. Celkový strojní čas</div>
+        <p>t<sub>h</sub> = t<sub>h1</sub> + t<sub>h2</sub> = 12,87 + 12,87 = <b>25,74&nbsp;s</b></p>
+        <p>Z&nbsp;dráhy 273&nbsp;mm připadá na samotnou délku plochy 200&nbsp;mm. Zbylých 73&nbsp;mm tvoří náběh, přeběh a&nbsp;průměr frézy.</p></div>
+    </div>
+  </div>
+
+  <div class="pcard"><a class="partner-l" href="https://cuttingtools.ceratizit.com/cz/cs.html" target="_blank" rel="noopener" aria-label="CERATIZIT — řezné nástroje" title="CERATIZIT — řezné nástroje"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 351.5 77.96" aria-hidden="true"><polygon fill="#e42613" points="60.15 31.52 86.85 77.75 89.77 77.75 63.14 31.63 63.08 31.52 60.15 31.52"/><polygon fill="#e42613" points="55.35 31.52 82.04 77.75 84.96 77.75 58.34 31.63 58.27 31.52 55.35 31.52"/><polygon fill="#e42613" points="50.52 31.52 77.21 77.75 80.13 77.75 53.51 31.63 53.44 31.52 50.52 31.52"/><polygon fill="#e42613" points="65.06 65 72.4 77.75 75.33 77.75 66.5 62.5 65.06 65"/><polygon fill="#e42613" points="62.64 69.19 67.54 77.64 67.6 77.75 70.49 77.75 64.11 66.65 62.64 69.19"/><polygon fill="#e42613" points="60.25 73.37 62.7 77.63 62.76 77.75 65.69 77.75 61.7 70.84 60.25 73.37"/><polygon fill="#e42613" points="57.71 77.75 60.86 77.75 59.28 74.99 57.71 77.75"/><polygon fill="#5e5e5d" points="0 77.75 53.29 77.75 59.68 66.7 59.87 66.36 25.54 66.36 16.05 49.94 0 77.75"/><polygon fill="#5e5e5d" points="44.9 0 18.3 46.02 18.24 46.13 24.83 57.51 42 27.77 60.95 27.77 44.9 0"/><path fill="#e42613" d="M351.5,31.93v4.63h-5V58.09h-5.12V36.56h-5V31.93Zm-34.17,0h5.18V58.09h-5.18ZM302.67,58.09H286.11V53.58L296.56,36.8h-9.7V31.93h15.57V36.1L291.8,53.23h10.87ZM266.83,31.93H272V58.09h-5.18Zm-14.23,0v4.63h-5V58.09h-5.11V36.56h-5V31.93ZM208.87,52.59l-2,5.5h-5.35l10.23-26.16h4.42l10.11,26.16h-5.53l-2.09-5.5ZM217,47.73l-3.14-8.39-3.2,8.39ZM177.23,58.09h-5.17V31.93h6.27a27.63,27.63,0,0,1,4.48.24,9.62,9.62,0,0,1,2.5.63,8.31,8.31,0,0,1,2.91,12.44,7.63,7.63,0,0,1-4.6,2.67l6.57,10.18H184l-6.8-12.15Zm0-13.43h1.16a8.44,8.44,0,0,0,4.77-1.15,3.77,3.77,0,0,0,1.63-3.24,3.48,3.48,0,0,0-1.39-3.07,7,7,0,0,0-4.25-1h-1.92ZM155.94,58.09H141.7V31.93h14.24v4.63h-9.18v5.91h9.18V47h-9.18v6.42h9.18Zm-29.49-18.4h-6.28a7.59,7.59,0,0,0-2.67-2.26,8.48,8.48,0,0,0-6.57-.17A8.17,8.17,0,0,0,108.38,39a8.38,8.38,0,0,0-1.8,2.72,8.66,8.66,0,0,0-.65,3.19,8.21,8.21,0,0,0,2.33,6,7.68,7.68,0,0,0,5.7,2.43,8.59,8.59,0,0,0,3.49-.69,5.87,5.87,0,0,0,2.49-2.08h6.34a13.56,13.56,0,0,1-4.94,6,13.89,13.89,0,0,1-12.79.87A13.19,13.19,0,0,1,104,54.1a12.46,12.46,0,0,1-2.56-4.23,14.33,14.33,0,0,1-.87-5,12.89,12.89,0,0,1,1-5.15,13.6,13.6,0,0,1,3.07-4.46A13.38,13.38,0,0,1,114,31.41a13.47,13.47,0,0,1,7.44,2,14.91,14.91,0,0,1,5,6.26"/><path fill="#5e5e5d" d="M195.42,69.83a3.76,3.76,0,0,0-.84-.94,3.44,3.44,0,0,0-2.19-.76,3.91,3.91,0,1,0,2.26,7.11,3,3,0,0,0,1.17-1.73h-4.25V71.67h6.91a6.78,6.78,0,0,1-.51,2.86A6.08,6.08,0,0,1,192.4,78,5.93,5.93,0,1,1,198,69.83Z"/><path fill="#5e5e5d" d="M206.1,66.33h3.45a5.77,5.77,0,0,1,3.41.72,4,4,0,0,1,.84,5.23,3,3,0,0,1-1.89,1.24l2.55,4.22h-2.41L209,72.44h.45a3.55,3.55,0,0,0,2-.42,2.13,2.13,0,0,0,.73-1.67,2,2,0,0,0-.85-1.65,3.06,3.06,0,0,0-1.62-.35H208.4v9.39h-2.3Z"/><path fill="#5e5e5d" d="M223.7,72a3.7,3.7,0,1,0,3.7-3.91A3.75,3.75,0,0,0,223.7,72Zm-2.3.09a6,6,0,1,1,6,5.83,5.87,5.87,0,0,1-6-5.83Z"/><path fill="#5e5e5d" d="M243.37,66.33v7a3.4,3.4,0,0,0,.32,1.72,1.67,1.67,0,0,0,1.54.87,1.65,1.65,0,0,0,1.53-.82,3.37,3.37,0,0,0,.32-1.77v-7h2.3v7c0,1.69-.32,2.71-1.2,3.51a4.1,4.1,0,0,1-2.93,1.1,4.26,4.26,0,0,1-3-1.1,4.16,4.16,0,0,1-1.2-3.51v-7Z"/><path fill="#5e5e5d" d="M259.92,71.8h1.36a3,3,0,0,0,1.49-.29,1.55,1.55,0,0,0,.76-1.45,1.49,1.49,0,0,0-.79-1.42,3.18,3.18,0,0,0-1.56-.29h-1.26Zm1.16-5.47c1.93,0,2.7.27,3.36.78A3.78,3.78,0,0,1,265.73,70a3.86,3.86,0,0,1-1.2,2.89,4.42,4.42,0,0,1-3.21.9h-1.4v3.92h-2.3V66.33Z"/><rect fill="#5e5e5d" x="274.24" y="70.93" width="77.2" height="2.55"/><polygon fill="#5e5e5d" points="177.85 70.92 102.4 70.92 103.88 73.47 177.85 73.47 177.85 70.92"/></svg></a><p>Řezné podmínky v&nbsp;řešeném příkladu pocházejí ze&nbsp;zkoušek společnosti CERATIZIT, výrobce řezných nástrojů a&nbsp;slinutých karbidů.</p></div>
+  <p class="t" style="margin-top:24px;font-size:14px;color:var(--dim)">Zdroje: řezné podmínky v&nbsp;řešeném příkladu — CERATIZIT: Odborný seminář Komplexní technologie frézování v&nbsp;praxi (2025), zkoušky frézování oceli 1.2379; náběh a&nbsp;přeběh — <a class="link" href="https://www.sjf.tuke.sk/ktmappv/images/E_materialy/priklady_obrabanie.pdf" target="_blank" rel="noopener">Príklady z&nbsp;obrábania, SjF TU v&nbsp;Košiciach</a>.</p>
+</div></main>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg', NB=' ';
+const nb=s=>s.replace(/(^|[\s(„])([aikosuvzAIKOSUVZ]|[vzkVZK]e) /g,'$1$2'+NB);
+const f=v=>(+v).toFixed(1);
+const $=id=>document.getElementById(id);
+const el=(p,tag,a)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+const key=(g,fn)=>{g.addEventListener('click',fn);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn();}});};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const METAL='#5d6a79', LEAD='#8296a8', TOOLD='#8c7a3e', TOOLE='#d4b85a', BLUE='#5aa0e0', ACC='#93b5d3', WHITE='#eaf2fa';
+const TAU=2*Math.PI;
+
+/* ---------- navigace ---------- */
+const P='../../';
+const NAV=[['Domů','index.html'],['Vnitřní stavba kovů a TZ','vnitrni-stavba-kovu-a-tz/index.html?view=home'],['Koroze','koroze/index.html'],['Tváření','tvareni-za-tepla/index.html'],['Prášková metalurgie','praskova-metalurgie/index.html'],['Značení ocelí','znaceni-oceli/index.html'],['Odlévání','odlevani/index.html'],['Zpracování polymerů','zpracovani-polymeru/index.html'],['Svařování','svarovani/index.html'],['O projektu','o-projektu.html'],['Novinky','novinky.html']];
+const navList=$('navList');
+const fillNav=list=>{navList.innerHTML='';list.forEach(([t,h])=>{const a=document.createElement('a');a.href=P+h;a.textContent=t;navList.appendChild(a);});};
+fillNav(NAV);
+try{fetch(P+'site-structure.json?v='+Date.now()).then(r=>r.json()).then(s=>{if(s&&s.nav)fillNav(s.nav.map(i=>[i.title,i.href]));}).catch(()=>{});}catch(e){}
+
+/* ---------- ANIMACE — dráha frézy ---------- */
+(function(){
+const svg=$('svgL'), info=$('infoL');
+// rozměry příkladu [mm], měřítko S px/mm
+const l=200, D=63, R=D/2, LN=5, LP=5, B=50, LT=l+LN+D+LP, S=2.6;
+const XA=240, XE=XA+l*S, YC=150, CS=XA-(LN+R)*S;   // CS = výchozí poloha středu frézy
+const xOf=d=>CS+d*S;                                // poloha středu po ujetí dráhy d
+const DUR=8, HOLD=1.5;
+const SEG=[ // [klíč, od, do] v mm dráhy středu
+  ['ln',0,LN],['r1',LN,LN+R],['l',LN+R,LN+R+l],['r2',LN+R+l,LN+D+l],['lp',LN+D+l,LT]];
+const PH={
+  ln:'Náběh l_n — fréza se k obrobku přibližuje pracovním posuvem.',
+  r1:'První polovina průměru — fréza vniká do obrobku, střed frézy ještě nedosáhl začátku plochy.',
+  l:'Délka plochy l — střed frézy přejíždí plochu od začátku do konce.',
+  r2:'Druhá polovina průměru — střed frézy je za koncem plochy, fréza dokončuje půlkruhový konec obrobené plochy.',
+  lp:'Přeběh l_p — fréza je celá mimo obrobek.'};
+const INFO={
+  ln:'Náběh ln je vzdálenost mezi frézou a obrobkem na začátku posuvu. V příkladu 5 mm.',
+  r:'Dvě poloviny průměru frézy D / 2 tvoří dohromady průměr D = 63 mm. Na začátku se střed frézy dostane k okraji plochy až po D / 2 od prvního dotyku, na konci ujede D / 2 za koncem plochy.',
+  l:'Délka plochy l = 200 mm podle výkresu.',
+  lp:'Přeběh lp je vzdálenost, o kterou fréza vyjede za obrobek poté, co ho celá opustila. V příkladu 5 mm.',
+  L:'Celková dráha frézy L = l + ln + D + lp = 200 + 5 + 63 + 5 = 273 mm.'};
+let sel=null;
+// obráběná plocha a obrobená část (ořez na plochu)
+el(svg,'rect',{x:XA,y:YC-B/2*S,width:l*S,height:B*S,fill:METAL});
+const cp=el(el(svg,'defs',{}),'clipPath',{id:'clipL'});
+el(cp,'rect',{x:XA,y:YC-B/2*S,width:l*S,height:B*S});
+const cutG=el(svg,'g',{'clip-path':'url(#clipL)'});
+const cutR=el(cutG,'rect',{y:YC-R*S,height:D*S,fill:BLUE,'fill-opacity':.55});
+const cutC=el(cutG,'circle',{cy:YC,r:R*S,fill:BLUE,'fill-opacity':.55});
+// dráha středu
+el(svg,'line',{x1:CS,y1:YC,x2:xOf(LT),y2:YC,stroke:WHITE,'stroke-width':1.5,'stroke-dasharray':'7 5'});
+// fréza (pohled shora): tělo, 7 VBD, střed
+const mill=el(svg,'g',{});
+el(mill,'circle',{cx:0,cy:0,r:R*S,fill:TOOLD,'fill-opacity':.55,stroke:TOOLE,'stroke-width':2});
+el(mill,'circle',{cx:0,cy:0,r:R*S*0.45,fill:'none',stroke:TOOLE,'stroke-width':1.5});
+const teeth=el(mill,'g',{});
+for(let i=0;i<7;i++){const a=i*TAU/7;el(teeth,'rect',{x:f(R*S-14),y:-7,width:14,height:14,rx:2,fill:TOOLE,transform:'rotate('+f(a*180/Math.PI)+')'});}
+el(mill,'circle',{cx:0,cy:0,r:4,fill:WHITE});
+// posuv
+const ar=(x1,x2,y)=>{el(svg,'line',{x1,y1:y,x2:x2-12,y2:y,stroke:WHITE,'stroke-width':3,'stroke-linecap':'round'});el(svg,'polygon',{points:f(x2)+','+y+' '+f(x2-12)+','+(y-6)+' '+f(x2-12)+','+(y+6),fill:WHITE});};
+ar(440,560,36);
+const tx=(x,y,s,a)=>{const e=el(svg,'text',{x,y,fill:LEAD,'font-size':14,'font-family':'IBM Plex Sans, sans-serif','text-anchor':a||'start'});e.textContent=s;};
+tx(575,41,'posuv frézy vůči obrobku');
+// kóty
+const ext=(x,y1,y2)=>el(svg,'line',{x1:f(x),y1,x2:f(x),y2,stroke:LEAD,'stroke-width':1});
+const P0=xOf(0), P1=xOf(LN), P2=XA, P3=XE, P4=xOf(LN+D+l), P5=xOf(LT);
+[P0,P1,P4,P5].forEach(x=>ext(x,YC+6,346));ext(P2,YC+B/2*S,286);ext(P3,YC+B/2*S,286);
+const Y1=268, Y2=340;
+const dim=(x1,x2,y)=>{const g=el(svg,'g',{});el(g,'line',{x1:f(x1),y1:y,x2:f(x2),y2:y,stroke:WHITE,'stroke-width':1.5});
+  [x1,x2].forEach(x=>el(g,'line',{x1:f(x-4),y1:y+4,x2:f(x+4),y2:y-4,stroke:WHITE,'stroke-width':1.5}));return g;};
+const DM={ln:[dim(P0,P1,Y1)],r:[dim(P1,P2,Y1),dim(P3,P4,Y1)],l:[dim(P2,P3,Y1)],lp:[dim(P4,P5,Y1)],L:[dim(P0,P5,Y2)]};
+const label=(x,y,txt,k)=>{const parts=txt.split('_');const w=Math.round(txt.replace('_','').length*7.8+24);
+  const g=el(svg,'g',{class:'lbl',tabindex:0,role:'button'});el(g,'rect',{x:f(x-w/2),y,width:w,height:28,rx:8});
+  const t=el(g,'text',{x:f(x),y:y+19,'text-anchor':'middle'});t.appendChild(document.createTextNode(parts[0]));
+  if(parts[1]){const s=el(t,'tspan',{'font-size':11,dy:4});s.textContent=parts[1];}
+  g.__k=k;key(g,()=>{sel=sel===k?null:k;paint();});return g;};
+const leader=(x1,y1,x2,y2)=>el(svg,'line',{x1:f(x1),y1,x2:f(x2),y2,stroke:LEAD,'stroke-width':1.5});
+leader(P0-44+20,Y1+14,(P0+P1)/2,Y1);
+leader(P5+44-20,Y1+14,(P4+P5)/2,Y1);
+const LB=[label(P0-44,Y1+8,'l_n','ln'),label((P1+P2)/2,Y1+8,'D/2','r'),label((P2+P3)/2,Y1+8,'l = 200','l'),
+  label((P3+P4)/2,Y1+8,'D/2','r'),label(P5+44,Y1+8,'l_p','lp'),label((P0+P5)/2,Y2+8,'L = 273','L')];
+function paint(){
+  Object.keys(DM).forEach(k=>DM[k].forEach(g=>[...g.children].forEach(c=>{c.setAttribute('stroke',sel===k?ACC:WHITE);c.setAttribute('stroke-width',sel===k?3.5:1.5);})));
+  LB.forEach(g=>g.classList.toggle('on',sel===g.__k));
+  info.textContent=sel?nb(INFO[sel]):'Klikni na'+NB+'popisek kóty.';}
+paint();
+// pohyb
+let t=0, last=null, run=!reduce;
+const sub=s=>s.replace(/l_n/g,'lₙ').replace(/l_p/g,'lₚ');
+function draw(){
+  const d=Math.min(1,t/DUR)*LT, x=xOf(d);
+  mill.setAttribute('transform','translate('+f(x)+','+YC+')');
+  teeth.setAttribute('transform','rotate('+f(t*140)+')');
+  cutR.setAttribute('x',f(CS));cutR.setAttribute('width',f(Math.max(0,x-CS)));cutC.setAttribute('cx',f(x));
+  $('aDist').textContent=(d.toFixed(0))+' mm z'+NB+'L'+NB+'='+NB+'273'+NB+'mm';
+  const s=SEG.find(q=>d<q[2])||SEG[SEG.length-1];
+  $('aPhase').textContent=nb(sub(PH[s[0]]));}
+function loop(ts){if(last!==null&&run){t+=Math.min(0.05,(ts-last)/1000);if(t>DUR+HOLD)t=0;}last=ts;draw();requestAnimationFrame(loop);}
+if(reduce){t=DUR;draw();}
+requestAnimationFrame(loop);
+const btn=$('aBtn');
+const setBtn=()=>{btn.textContent=run?'Zastavit':'Spustit';btn.setAttribute('aria-pressed',run);};
+setBtn();btn.onclick=()=>{run=!run;setBtn();};
+})();
+
+/* ---------- ŘEŠENÝ PŘÍKLAD — kroky ---------- */
+(function(){
+const steps=[...document.querySelectorAll('#exSteps .step')];
+let shown=1;
+const show=()=>{steps.forEach((s,i)=>s.style.display=i<shown?'':'none');
+  $('exPrev').disabled=shown<=1;$('exNext').disabled=shown>=steps.length;};
+$('exNext').onclick=()=>{shown=Math.min(steps.length,shown+1);show();};
+$('exPrev').onclick=()=>{shown=Math.max(1,shown-1);show();};
+$('exAll').onclick=()=>{shown=steps.length;show();};
+show();
+})();
+})();
+</script>
+<!-- stt-novinka:start -->
+<style>
+.stt-novinka{display:inline-block;margin-left:.5em;padding:.15em .55em;
+border-radius:999px;font-size:.62em;font-weight:700;letter-spacing:.04em;
+text-transform:uppercase;vertical-align:middle;background:#e8590c;color:#fff;
+font-family:inherit;line-height:1.6}
+</style>
+<script>
+(function(){
+  var d = document.body && document.body.dataset.firstSeen;
+  if (!d) return;
+  var seen = new Date(d + "T00:00:00");
+  if (isNaN(seen)) return;
+  if (Date.now() - seen.getTime() >= 30 * 864e5) return;
+  var run = function(){
+    var h = document.querySelector("h1");
+    if (!h || h.querySelector(".stt-novinka")) return;
+    var s = document.createElement("span");
+    s.className = "stt-novinka";
+    s.textContent = "Novinka";
+    h.appendChild(s);
+  };
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", run);
+  else run();
+})();
+</script>
+<!-- stt-novinka:end -->
+</body>
+</html>

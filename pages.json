@@ -314,15 +314,15 @@
   "obrabeni/frezovani/index": {
     "badge": true,
     "category": "obrabeni",
-    "content_hash": "ec87b559b3da0c7b31195c41e7c6a0007ade4951b01397f5b418683f29ed7cf7",
+    "content_hash": "ba58fde2bc763ee4409fc29c2a12b34a978e318ceb20ab11148f435b5c348f67",
     "file": "obrabeni/frezovani/index.html",
     "first_seen": "2026-11-09",
     "hash_version": 2,
-    "last_changed": "2026-12-02",
+    "last_changed": "2026-12-08",
     "locked": false,
     "note": "Rozcestník skupiny s kapitolami o charakteristice frézování, typech fréz, operacích, strojním čase a frézkách.",
     "title": "Frézování",
-    "written_hash": "b6d34e65216e20bb86acb833e72a44fc04e348a2d91c92b08881ae0d2b6bf4ea"
+    "written_hash": "5c241945fb430eaf61c84212c010bd2ca32d13cba05ddb601330b5ed7890f89e"
   },
   "obrabeni/frezovani/operace": {
     "badge": true,
@@ -336,6 +336,19 @@
     "note": "Dráhy frézy u rovinných ploch, výjezd zubu z obrobku, osazení, animace plné drážky × trochoidního frézování a zanoření kolmo, po rampě a po spirále, najetí na konturu a vnější × vnitřní kontura.",
     "title": "Frézovací operace",
     "written_hash": "1dca3209355082f564a1adfe163db6b0daa385bb8130e6f302bd6c72baf1967c"
+  },
+  "obrabeni/frezovani/strojni-cas": {
+    "badge": true,
+    "category": "obrabeni",
+    "content_hash": "e011e13465595e9eacc8a519d4ac566843db2e3185c50f5d49fb170cf5dd8525",
+    "file": "obrabeni/frezovani/strojni-cas.html",
+    "first_seen": "2026-12-08",
+    "hash_version": 2,
+    "last_changed": "2026-12-08",
+    "locked": false,
+    "note": "Posuv na zub, posuv na otáčku a minutový posuv, animace dráhy frézy při čelním frézování a řešený příklad krok za krokem.",
+    "title": "Výpočet strojního času",
+    "written_hash": "a1a2bf472a8039354012d82ebe1b3f473495f64ca276aa90c0ad5855789b3c72"
   },
   "obrabeni/index": {
     "badge": true,
@@ -665,15 +678,15 @@
   "odlevani/forma/modely": {
     "badge": true,
     "category": "odlevani",
-    "content_hash": "8396d358ccd42546aa47950921daddf7bfbaac6fd6a282587562e02cb25a7b2d",
+    "content_hash": "947a75fa0a8b2a4828236b5b52f2003658b94dfa02a9aa32fd9d975c32726d28",
     "file": "odlevani/forma/modely.html",
     "first_seen": "2026-09-20",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-08",
     "locked": false,
     "note": "Přídavky a úkosy v interaktivním řezu součástí, druhy úkosů A, B, C, tabulky velikostí a třídy provedení modelů.",
     "title": "Modely a modelová zařízení",
-    "written_hash": "398eec4d676ce9030c0f13ff6c533f2b5d0130220a0d496154be0d52ab14a793"
+    "written_hash": "c047b5957f1e3d8ab03cb5bd0d6d5d48d9b39e954092b6103bdff34a911becfb"
   },
   "odlevani/forma/rucni-formovani": {
     "badge": true,
@@ -2157,6 +2170,19 @@
     "title": "Proč má alobal lesklou a matnou stranu",
     "written_hash": "23b38c8962c2a2c11424ea5f078aa0287acac87655a10ba835221da39f7926ef"
   },
+  "zajimavosti/duplexni-ocel": {
+    "badge": true,
+    "category": "zajimavosti",
+    "content_hash": "6e1fc3e7dfce85f07ee82ebc58d102ce5e1bec1bfbbd7513f36f714d0de6656d",
+    "file": "zajimavosti/duplexni-ocel.html",
+    "first_seen": "2026-12-08",
+    "hash_version": 2,
+    "last_changed": "2026-12-08",
+    "locked": false,
+    "note": "Struktura ferit + austenit, proč ji přitahuje magnet, kalkulačka čísla PREN, použití a rizika při svařování.",
+    "title": "Duplexní ocel: nerez, který přitahuje magnet",
+    "written_hash": "74456f59a65ba2f53ac5fb3acc398c897f32efd72b8e69e9d84f933d12f68402"
+  },
   "zajimavosti/index": {
     "badge": true,
     "category": "zajimavosti",
@@ -2182,6 +2208,19 @@
     "note": "Výroba šicí jehly krok za krokem — od tažení drátu přes ražení oček po kalení, leštění a pokovení.",
     "title": "Jak se vyrábí šicí jehla",
     "written_hash": "80582c89fe00bf5df3983742d868f154d62984aca25e6fbafa75c1c8ed72b161"
+  },
+  "zajimavosti/magneticke-kovy": {
+    "badge": true,
+    "category": "zajimavosti",
+    "content_hash": "3a7c58c3562890345d2ddda65d89bcb4aacd9952b594bd41427cd7c4ec458bb1",
+    "file": "zajimavosti/magneticke-kovy.html",
+    "first_seen": "2026-12-08",
+    "hash_version": 2,
+    "last_changed": "2026-12-08",
+    "locked": false,
+    "note": "Feromagnetické, paramagnetické a diamagnetické kovy, zkouška magnetem na deseti předmětech, Curieova teplota a proč magnet nepřitahuje nerezový dřez.",
+    "title": "Kdy je kov magnetický a kdy ne",
+    "written_hash": "e78d47ff2588719f7373dbc02fe247f5ea69d122efda4cf81af42ef960fe0419"
   },
   "zajimavosti/plavene-sklo": {
     "badge": true,
@@ -2212,15 +2251,15 @@
   "zajimavosti/socha-svobody": {
     "badge": true,
     "category": "zajimavosti",
-    "content_hash": "2d774e535ac03ad746363430294616dd638b0cc2179f07c32ede5eab38322092",
+    "content_hash": "d3cf1dca1465797954146ca68a2a776c34af807dfa58fdb70da2a7a5a3467033",
     "file": "zajimavosti/socha-svobody.html",
     "first_seen": "2026-11-05",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-08",
     "locked": false,
     "note": "Galvanická koroze mezi měděným pláštěm a železnou kostrou, schéma spoje ve třech obdobích a oprava s nerezovou ocelí 316L a teflonem.",
     "title": "Proč rezavěla Socha Svobody",
-    "written_hash": "b532aebe11e84ae07714f12498222e3a336f51e75511e9cd64ce10ec671fb6c2"
+    "written_hash": "f1803959b618fc5858e3e1b3c22c1ed44319fab8495dc1d81c18c0c184fdfa71"
   },
   "zajimavosti/tatra-polygon": {
     "badge": true,

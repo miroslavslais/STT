@@ -44,6 +44,35 @@
   },
   "polozky": [
     {
+      "id": "magneticke-kovy",
+      "typ": "zajimavost",
+      "titulek": "Kdy je kov magnetický a kdy ne",
+      "perex": "Magnet silně přitahuje jen feromagnetické kovy: železo, nikl, kobalt a jejich slitiny. Rozhoduje i krystalová mřížka a teplota, proto magnet nepřitahuje nerezový dřez ani rozžhavené železo.",
+      "kapitoly": [
+        "vnitrni-stavba",
+        "tvareni"
+      ],
+      "stranka": "zajimavosti/magneticke-kovy.html",
+      "obrazek": "zajimavosti/img/magnet-konzerva.svg",
+      "obrazekPopis": "Ocelová konzerva a hliníková plechovka pod magnetem (vlastní schéma)",
+      "pridano": "2026-12-04"
+    },
+    {
+      "id": "duplexni-ocel",
+      "typ": "zajimavost",
+      "titulek": "Duplexní ocel: nerez, který přitahuje magnet",
+      "perex": "Duplexní korozivzdorná ocel má dvě fáze — ferit a austenit, každé zhruba polovinu. Ferit způsobuje, že ji magnet přitahuje, a proti chloridům odolává lépe než oceli 304 a 316.",
+      "kapitoly": [
+        "koroze",
+        "vnitrni-stavba",
+        "svarovani"
+      ],
+      "stranka": "zajimavosti/duplexni-ocel.html",
+      "obrazek": "zajimavosti/img/duplex-struktura.svg",
+      "obrazekPopis": "Ostrůvky austenitu ve feritu a magnet (vlastní schéma)",
+      "pridano": "2026-12-03"
+    },
+    {
       "id": "para-smr-komprese",
       "typ": "clanek",
       "titulek": "Vysokoteplotní pára z lehkovodních SMR",
