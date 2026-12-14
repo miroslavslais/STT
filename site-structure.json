@@ -1506,9 +1506,10 @@
       },
       {
         "title": "Frézky",
-        "desc": "Konzolové, stolové a portálové frézky a obráběcí centra.",
+        "desc": "Vodorovná, svislá a univerzální frézka, hlavní části konzolové frézky, stolová a portálová frézka, osy obráběcích center.",
         "href": "stroje.html",
-        "status": "coming-soon"
+        "status": "ready",
+        "badge": "2 animace · 2 interaktivní"
       }
     ]
   },

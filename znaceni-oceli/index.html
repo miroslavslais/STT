@@ -6,6 +6,16 @@
 <title>Značení ocelí | STT</title>
 <meta name="description" content="Rozcestník kapitoly Značení ocelí dle EN: klikací mapa značení, značení podle použití a složení, dekodér značek a převodník ČSN.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23fbf8f3'/%3E%3Ctext x='12' y='17' font-family='Georgia,serif' font-size='12' font-weight='700' fill='%23b0561f' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<!-- tmavý režim: volba v localStorage (stt-theme) z hlavní stránky, jinak podle systému; nastaví se před vykreslením.
+     Kapitola má vlastní paletu, proto se v tmavém režimu barvy převracejí filtrem (stránky neobsahují fotografie). -->
+<script>
+(function(){var t=null;try{t=localStorage.getItem('stt-theme')}catch(e){}
+if(t!=='dark'&&t!=='light')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);})();
+</script>
+<style>
+  :root[data-theme="dark"] { filter: invert(1) hue-rotate(180deg); color-scheme: light; }
+</style>
 <script src="../support.js"></script>
 </head>
 <body data-first-seen="2026-09-20">

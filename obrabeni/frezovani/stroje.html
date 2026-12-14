@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frézky | STT</title>
+<meta name="description" content="Frézky: vodorovná, svislá a univerzální frézka, hlavní části konzolové frézky, pohyby stolu, saní a konzoly, stolová a portálová frézka, osy X, Y, Z a otočné osy obráběcích center.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23fbf8f3'/%3E%3Ctext x='12' y='17' font-family='Georgia,serif' font-size='12' font-weight='700' fill='%23b0561f' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="4c272434-8fc9-49a9-9a2c-b3e710506cae"></script>
+<style>
+/* Layout: jeden sloupec max 1180 px, tmavé téma (záměrně jen tmavé — promítání ve výuce), akcent kapitoly Obrábění */
+:root{
+  --bg:#080b12; --card:#0d121a; --deep:#0a0e15; --line:#263040; --line2:#232c39;
+  --fg:#eaf2fa; --muted:#aebfcf; --dim:#8296a8; --acc:#93b5d3;
+  --f-disp:'Quicksand',system-ui,sans-serif; --f-body:'IBM Plex Sans',system-ui,sans-serif;
+  color-scheme:dark;
+}
+html,body{background:var(--bg);color:var(--fg);margin:0}
+body{font-family:var(--f-body)}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--acc)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.nav{position:fixed;top:16px;right:16px;z-index:20;width:220px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.3);overflow:hidden;max-height:48px;transition:max-height .22s ease}
+.nav:hover,.nav:focus-within{max-height:600px}
+.nav-btn{height:48px;display:flex;align-items:center;justify-content:center;gap:5px;flex-direction:column;cursor:pointer}
+.nav-btn span{width:20px;height:2px;background:#a9bccd;border-radius:1px}
+.nav-list{display:flex;flex-direction:column;border-top:1px solid var(--line2)}
+.nav-list a{padding:12px 18px;font-family:var(--f-disp);font-weight:600;font-size:14px}
+.nav-list a:hover{background:var(--bg)}
+.back{position:fixed;top:16px;left:16px;z-index:20;display:flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-family:var(--f-disp);font-size:14px;font-weight:600}
+.page{padding:96px 48px 80px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column}
+.eyebrow{font-family:var(--f-disp);font-weight:600;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+h1{font-family:var(--f-disp);font-weight:700;font-size:38px;line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h2{font-family:var(--f-disp);font-weight:700;font-size:26px;margin:56px 0 14px;text-wrap:balance}
+h3{font-family:var(--f-disp);font-weight:700;font-size:20px;margin:28px 0 12px}
+.lead{font-size:18px;line-height:1.6;color:var(--muted);margin:0;max-width:820px}
+p.t{font-size:16.5px;line-height:1.7;color:var(--muted);margin:0 0 14px;max-width:820px}
+p.t b{color:var(--fg);font-weight:600}
+.link{color:var(--acc);border-bottom:1px solid #3f5568}
+.grid3{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0 18px}
+.grid4{display:grid;gap:18px;grid-template-columns:repeat(4,minmax(0,1fr));margin:6px 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;min-width:0}
+.ct{font-family:var(--f-disp);font-weight:700;font-size:19px;margin:0 0 8px}
+.card p{font-size:15.5px;line-height:1.65;color:var(--muted);margin:0}
+.card p+p{margin-top:8px}
+.card p b{color:var(--fg);font-weight:600}
+.pic{display:block;width:100%;background:var(--deep);border-radius:12px;margin:0 0 14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin:6px 0 18px}
+.panel-k{font-family:var(--f-disp);font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+.panel-t{font-family:var(--f-disp);font-weight:700;font-size:20px}
+.panel-s{font-size:14px;color:var(--dim);margin:4px 0 14px}
+.head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:9px 16px;border-radius:999px;font-family:var(--f-disp);font-weight:600;font-size:14.5px;cursor:pointer;background:var(--card);color:var(--fg);border:1px solid var(--line)}
+.btn:hover{border-color:var(--acc)}
+.btn[aria-pressed="true"]{background:var(--acc);color:var(--card);border-color:var(--acc)}
+.svgbox{border-radius:14px;overflow:hidden}
+.svgbox svg{display:block;width:100%;background:var(--deep)}
+.step{background:var(--deep);border:1px solid var(--line2);border-radius:14px;padding:14px 18px;margin-top:14px}
+.step-t{font-family:var(--f-disp);font-weight:700;font-size:18px;color:var(--acc);margin-bottom:6px}
+.step p{font-size:15.5px;line-height:1.65;color:var(--fg);margin:0}
+.step p+p{margin-top:4px}
+.hit{cursor:pointer}
+</style>
+</head>
+<body data-first-seen="2026-12-14">
+<nav class="nav" aria-label="Kapitoly">
+  <div class="nav-btn" tabindex="0" aria-label="Menu"><span></span><span></span><span></span></div>
+  <div class="nav-list" id="navList"></div>
+</nav>
+<a class="back" href="index.html">← Zpět na Frézování</a>
+
+<main class="page"><div class="wrap">
+  <div class="eyebrow">Frézování</div>
+  <h1>Frézky</h1>
+  <p class="lead">Fréza koná řezný pohyb — otáčí se ve vřetenu frézky. Posuvový pohyb koná podle konstrukce stroje obrobek upnutý na stole, nebo nástroj s&nbsp;vřeteníkem (<a class="link" href="charakteristika.html">Charakteristika frézování</a>). Stránka popisuje rozdělení frézek, jejich hlavní části a&nbsp;osy obráběcích center.</p>
+
+  <h2>Rozdělení frézek</h2>
+  <p class="t">Podle polohy vřetena se frézky dělí na <b>vodorovné</b> a&nbsp;<b>svislé</b>. Podle konstrukce a&nbsp;velikosti obrobků se dělí na <b>konzolové</b>, <b>stolové</b>, <b>rovinné a&nbsp;portálové</b>. Číslicově řízené frézky jsou <b>obráběcí centra</b>.</p>
+  <h3>Podle polohy vřetena</h3>
+  <div class="grid3">
+    <div class="card"><svg class="pic" id="fVod" viewBox="0 0 400 240" role="img" aria-label="Vodorovná konzolová frézka s frézovacím trnem a válcovou frézou"></svg><div class="ct">Vodorovná frézka</div><p>Vřeteno je uložené vodorovně. Na vřeteno se upíná <b>frézovací trn</b> s&nbsp;nástrčnou válcovou nebo kotoučovou frézou (<a class="link" href="frezy.html">Typy fréz</a>). Fréza obrábí převážně obvodem.</p></div>
+    <div class="card"><svg class="pic" id="fSvi" viewBox="0 0 400 240" role="img" aria-label="Svislá konzolová frézka s čelní frézou"></svg><div class="ct">Svislá frézka</div><p>Vřeteno je uložené svisle. Do vřetena se upíná čelní nebo stopková fréza. Fréza obrábí čelem i&nbsp;obvodem.</p></div>
+    <div class="card"><svg class="pic" id="fUni" viewBox="0 0 400 240" role="img" aria-label="Pohled shora na natočený podélný stůl univerzální frézky"></svg><div class="ct">Univerzální frézka</div><p>Podélný stůl je uložený na <b>točnici</b> na příčných saních a&nbsp;natáčí se na určený úhel (pohled shora, čárkovaně výchozí poloha). Natočený stůl umožňuje frézovat šroubové drážky.</p></div>
+  </div>
+  <h3>Podle konstrukce</h3>
+  <div class="grid4">
+    <div class="card"><div class="ct">Konzolová</div><p>Stůl nese <b>konzola</b> posuvná po stojanu. Obrobek se pohybuje ve třech směrech. Pro menší a&nbsp;středně velké obrobky.</p></div>
+    <div class="card"><div class="ct">Stolová</div><p>Stůl leží na <b>pevném loži</b>, svisle se pohybuje vřeteník. Pro větší a&nbsp;těžší obrobky.</p></div>
+    <div class="card"><div class="ct">Rovinná a&nbsp;portálová</div><p>Stůl se pohybuje <b>jen podélně</b>, příčný a&nbsp;svislý pohyb koná vřeteník. Pro největší obrobky.</p></div>
+    <div class="card"><div class="ct">Obráběcí centrum</div><p>Číslicově řízený stroj. Pohyby v&nbsp;<b>osách</b> řídí řídicí systém podle programu.</p></div>
+  </div>
+
+  <h2>Hlavní části frézky</h2>
+  <p class="t">Konzolová frézka má <b>základovou desku</b>, <b>stojan</b>, <b>konzolu</b>, <b>příčné saně</b>, <b>podélný stůl</b> a&nbsp;<b>vřeteník</b> s&nbsp;vřetenem. Vodorovná frézka má navíc <b>výsuvné rameno</b> s&nbsp;<b>podpěrou trnu</b>.</p>
+  <div class="panel">
+    <div class="head-row">
+      <div>
+        <div class="panel-k">Interaktivní</div>
+        <div class="panel-t">Části konzolové frézky</div>
+        <div class="panel-s" style="margin-bottom:0">Klikni na část stroje nebo na její název.</div>
+      </div>
+      <div class="btns" id="cBtns"></div>
+    </div>
+    <div class="svgbox"><svg id="svgC" viewBox="0 0 1000 460" role="img" aria-label="Klikací schéma konzolové frézky s popisky hlavních částí"></svg></div>
+    <div class="step"><div class="step-t" id="cT"></div><p id="cP"></p></div>
+  </div>
+
+  <h2>Konzolová frézka</h2>
+  <p class="t">Konzola je ke stojanu připojená jen jednou stranou. Saně, stůl a&nbsp;obrobek ji zatěžují na vyložení, proto se konzolové frézky používají pro menší a&nbsp;středně velké obrobky. Pohyby stolu, saní a&nbsp;konzoly obstarávají samostatné <b>pohybové šrouby a&nbsp;matice</b>. Ovládají se ručně klikou nebo kolečkem, nebo strojně přes <b>posuvovou skříň</b>.</p>
+  <div class="panel">
+    <div class="head-row">
+      <div>
+        <div class="panel-k">Animace</div>
+        <div class="panel-t">Pohyby obrobku na konzolové frézce</div>
+        <div class="panel-s" style="margin-bottom:0">Oranžově část, která se pohybuje, modře směr pohybu obrobku.</div>
+      </div>
+      <div class="btns" id="kBtns"></div>
+    </div>
+    <div class="svgbox"><svg id="svgK" viewBox="0 0 1000 440" role="img" aria-label="Animace pohybů podélného stolu, příčných saní a konzoly"></svg></div>
+    <div class="step"><div class="step-t" id="kT"></div><p id="kP"></p></div>
+  </div>
+
+  <h2>Stolová a&nbsp;portálová frézka</h2>
+  <p class="t"><b>Stolová frézka</b> nemá konzolu. Stůl leží na pevném loži a&nbsp;je podepřený po celé délce vedení. Svislý pohyb koná vřeteník po tuhém stojanu. Stolové frézky se vyrábějí se svislým i&nbsp;vodorovným vřetenem.</p>
+  <p class="t"><b>Rovinná frézka</b> má stůl jen s&nbsp;podélným pohybem. Příčný a&nbsp;svislý pohyb koná vřeteník, svislý posuv obstarává výsuvné vřeteno. <b>Portálová frézka</b> je rovinná frézka se dvěma stojany spojenými příčníkem. Vřeteníky na příčníku a&nbsp;na stojanech obrábějí vodorovné, svislé i&nbsp;šikmé plochy těžkých obrobků.</p>
+  <div class="panel">
+    <div class="head-row">
+      <div>
+        <div class="panel-k">Animace</div>
+        <div class="panel-t">Co se pohybuje: obrobek × nástroj</div>
+        <div class="panel-s" style="margin-bottom:0">Modře pohyb obrobku, zeleně pohyb nástroje.</div>
+      </div>
+      <div class="btns" id="pBtns"></div>
+    </div>
+    <div class="svgbox"><svg id="svgP" viewBox="0 0 1000 440" role="img" aria-label="Animace pohybů stolové a portálové frézky"></svg></div>
+    <div class="step"><div class="step-t" id="pT"></div><p id="pP"></p></div>
+  </div>
+
+  <h2>Obráběcí centra</h2>
+  <p class="t">Obráběcí centrum je číslicově řízená (CNC) frézka. Polohu stolu, saní a&nbsp;vřeteníku řídí řídicí systém podle programu. Každý řízený pohyb má svou <b>osu</b>. Uspořádání os je normalizované (ISO 841), proto pro většinu strojů platí stejná pravidla:</p>
+  <p class="t"><b>Osa Z</b> je rovnoběžná s&nbsp;osou vřetena. Kladný směr vede od obrobku k&nbsp;nástroji. <b>Osa X</b> leží v&nbsp;rovině upnutí obrobku. <b>Osa Y</b> doplní osy X a&nbsp;Z na pravotočivou soustavu podle <b>pravidla pravé ruky</b>. <b>Otočné osy A, B a&nbsp;C</b> jsou otáčení kolem os X, Y a&nbsp;Z.</p>
+  <p class="t">Při programování se obrobek považuje za pevný a&nbsp;všechny pohyby koná nástroj — bez ohledu na to, která část stroje se ve&nbsp;skutečnosti pohybuje.</p>
+  <div class="panel">
+    <div class="head-row">
+      <div>
+        <div class="panel-k">Interaktivní</div>
+        <div class="panel-t">Osy vertikálního a&nbsp;horizontálního centra</div>
+        <div class="panel-s" style="margin-bottom:0">Klikni na označení osy. Oranžově část stroje, která se v&nbsp;této ose pohybuje.</div>
+      </div>
+      <div class="btns" id="oBtns"></div>
+    </div>
+    <div class="svgbox"><svg id="svgO" viewBox="0 0 1000 440" role="img" aria-label="Klikací osy X, Y, Z, A, B a C obráběcího centra"></svg></div>
+    <div class="step"><div class="step-t" id="oT"></div><p id="oP"></p></div>
+  </div>
+  <p class="t"><b>Vertikální centrum</b> má svislé vřeteno. <b>Horizontální centrum</b> má vodorovné vřeteno a&nbsp;obvykle otočný stůl. Třísky u&nbsp;horizontálního centra padají dolů a&nbsp;nezůstávají v&nbsp;místě řezu.</p>
+  <p class="t"><b>Čtvrtou osou</b> je obvykle otočný stůl. Obrobek se natočí k&nbsp;vřetenu jinou stranou a&nbsp;obrobí se z&nbsp;více stran na jedno upnutí. <b>Pětiosé centrum</b> má navíc naklápění — stolu nebo vřeteníku. Nástroj pak k&nbsp;obrobku přistupuje pod obecným úhlem.</p>
+
+  <p class="t" style="margin-top:24px;font-size:14px;color:var(--dim)">Zdroje: SPŠ Zengrova Ostrava — Frézování (STT2), Základy frézování; Technologie frézování (techstroj.g6.cz); ZČU Plzeň — bakalářská práce o&nbsp;obráběcích strojích (dspace5.zcu.cz); TU Liberec — souřadnicový systém CNC strojů podle ISO 841; Technický týdeník — Výhody horizontálních center.</p>
+</div></main>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg', NB=' ';
+const nb=s=>s.replace(/(^|[\s(„])([aikosuvzAIKOSUVZ]|[vzkVZK]e) /g,'$1$2'+NB);
+const f=v=>(+v).toFixed(1);
+const $=id=>document.getElementById(id);
+const el=(p,tag,a)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LEAD='#8296a8', CUT='#f2a65a', BLUE='#5aa0e0', GREEN='#7cc68a', ACC='#93b5d3', EDGE='#0a0e15';
+const TAU=2*Math.PI;
+const pts=a=>a.map(q=>f(q[0])+','+f(q[1])).join(' ');
+// barvy těles: [čelo, horní plocha, bok]
+const FRAME=['#4d5e70','#647789','#3b4857'], TABLE=['#5f6f80','#7a8a9b','#4a5866'], WORK=['#7d93ab','#9fb3c8','#5f7389'],
+      SPIN=['#9aa6b4','#b8c2cd','#6e7987'], TOOLM=['#d4b85a','#e6cf7f','#8c7a3e'], HI=['#c98a4a','#f2a65a','#a86f38'];
+
+/* ---------- navigace ---------- */
+const P='../../';
+const NAV=[['Domů','index.html'],['Vnitřní stavba kovů a TZ','vnitrni-stavba-kovu-a-tz/index.html?view=home'],['Koroze','koroze/index.html'],['Tváření','tvareni-za-tepla/index.html'],['Prášková metalurgie','praskova-metalurgie/index.html'],['Značení ocelí','znaceni-oceli/index.html'],['Odlévání','odlevani/index.html'],['Zpracování polymerů','zpracovani-polymeru/index.html'],['Svařování','svarovani/index.html'],['O projektu','o-projektu.html'],['Novinky','novinky.html']];
+const navList=$('navList');
+const fillNav=list=>{navList.innerHTML='';list.forEach(([t,h])=>{const a=document.createElement('a');a.href=P+h;a.textContent=t;navList.appendChild(a);});};
+fillNav(NAV);
+try{fetch(P+'site-structure.json?v='+Date.now()).then(r=>r.json()).then(s=>{if(s&&s.nav)fillNav(s.nav.map(i=>[i.title,i.href]));}).catch(()=>{});}catch(e){}
+
+/* ---------- společné kreslení: šikmé promítání (x doprava, y do hloubky, z nahoru) ---------- */
+const DX=0.42, DY=0.30;
+const V=(o,x,y,z)=>[o[0]+o[2]*(x+DX*y), o[1]-o[2]*(z+DY*y)];
+const sw=o=>f(Math.max(0.5,0.9*o[2]));
+function face(g,o,q,c){el(g,'polygon',{points:pts(q.map(p=>V(o,p[0],p[1],p[2]))),fill:c,stroke:EDGE,'stroke-width':sw(o),'stroke-linejoin':'round'});}
+function box(g,o,x,y,z,w,d,h,m){
+  face(g,o,[[x,y,z],[x+w,y,z],[x+w,y,z+h],[x,y,z+h]],m[0]);
+  face(g,o,[[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],m[1]);
+  face(g,o,[[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],m[2]);}
+// hranol s obecným půdorysem (body proti směru hodinových ručiček při pohledu shora)
+function prism(g,o,q,z,h,m){
+  for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length], nx=b[1]-a[1], ny=-(b[0]-a[0]);
+    if(nx*DX-ny>0)face(g,o,[[a[0],a[1],z],[b[0],b[1],z],[b[0],b[1],z+h],[a[0],a[1],z+h]],Math.abs(ny)>Math.abs(nx)?m[0]:m[2]);}
+  face(g,o,q.map(p=>[p[0],p[1],z+h]),m[1]);}
+function hull(P2){const a=P2.slice().sort((p,q)=>p[0]-q[0]||p[1]-q[1]);const cr=(o,p,q)=>(p[0]-o[0])*(q[1]-o[1])-(p[1]-o[1])*(q[0]-o[0]);
+  const lo=[],up=[];for(const p of a){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p);}
+  for(let i=a.length-1;i>=0;i--){const p=a[i];while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p);}
+  return lo.slice(0,-1).concat(up.slice(0,-1));}
+// válec se svislou osou
+function cylZ(g,o,cx,cy,z0,z1,r,m){const ring=z=>{const a=[];for(let i=0;i<36;i++){const t=i/36*TAU;a.push(V(o,cx+r*Math.cos(t),cy+r*Math.sin(t),z));}return a;};
+  const b=ring(z0),t=ring(z1);
+  el(g,'polygon',{points:pts(hull(b.concat(t))),fill:m[0],stroke:EDGE,'stroke-width':sw(o)});
+  el(g,'polygon',{points:pts(t),fill:m[1],stroke:EDGE,'stroke-width':sw(o)});}
+// válec s osou ve směru y (čelní kruh je nezkreslený)
+function cylY(g,o,cx,cz,y0,y1,r,m){const ring=y=>{const a=[];for(let i=0;i<36;i++){const t=i/36*TAU;a.push(V(o,cx+r*Math.cos(t),y,cz+r*Math.sin(t)));}return a;};
+  const fr=ring(y0);
+  el(g,'polygon',{points:pts(hull(fr.concat(ring(y1)))),fill:m[2],stroke:EDGE,'stroke-width':sw(o)});
+  el(g,'polygon',{points:pts(fr),fill:m[0],stroke:EDGE,'stroke-width':sw(o)});}
+// válec s osou ve směru x (viditelná je pravá podstava)
+function cylX(g,o,cy,cz,x0,x1,r,m){const ring=x=>{const a=[];for(let i=0;i<36;i++){const t=i/36*TAU;a.push(V(o,x,cy+r*Math.cos(t),cz+r*Math.sin(t)));}return a;};
+  const e=ring(x1);
+  el(g,'polygon',{points:pts(hull(ring(x0).concat(e))),fill:m[0],stroke:EDGE,'stroke-width':sw(o)});
+  el(g,'polygon',{points:pts(e),fill:m[2],stroke:EDGE,'stroke-width':sw(o)});}
+function arrowHead(p,x1,y1,x2,y2,c){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,hl=12,hw=6;
+  el(p,'polygon',{points:pts([[x2,y2],[x2-ux*hl-uy*hw,y2-uy*hl+ux*hw],[x2-ux*hl+uy*hw,y2-uy*hl-ux*hw]]),fill:c});}
+function darrow(p,a,b,c){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+  el(p,'line',{x1:f(a[0]+ux*10),y1:f(a[1]+uy*10),x2:f(b[0]-ux*10),y2:f(b[1]-uy*10),stroke:c,'stroke-width':3,'stroke-linecap':'round'});
+  arrowHead(p,a[0],a[1],b[0],b[1],c);arrowHead(p,b[0],b[1],a[0],a[1],c);}
+function makeBtns(box,items,state,prop,onChange){const list=items.map(([v,t])=>{const b=document.createElement('button');b.className='btn';b.textContent=t;box.appendChild(b);return [b,v];});
+  const paint=()=>list.forEach(([b,v])=>b.setAttribute('aria-pressed',v===state[prop]));
+  list.forEach(([b,v])=>b.onclick=()=>{state[prop]=v;paint();onChange();});paint();}
+
+/* ---------- model: konzolová frézka (svislá nebo vodorovná) ---------- */
+// opt: vert, tx (stůl), sy (saně), kz (konzola), hi (zvýrazněná část), click, work (obrobek)
+function konzolaV(g,o,opt){
+  const kz=120+(opt.kz||0), sy=opt.sy||0, tx=opt.tx||0, vert=opt.vert;
+  const M=(id,m)=>opt.hi===id?HI:m;
+  const part=id=>{const pg=el(g,'g',{});if(opt.click){pg.setAttribute('class','hit');pg.addEventListener('click',()=>opt.click(id));}return pg;};
+  box(part('deska'),o,0,0,0,300,230,18,M('deska',FRAME));
+  box(part('stojan'),o,95,150,18,110,75,vert?330:300,M('stojan',FRAME));
+  let pg=part('konzola');
+  box(pg,o,140,70,18,20,20,kz-18,M('konzola',SPIN));
+  box(pg,o,75,50,kz,150,100,55,M('konzola',FRAME));
+  box(part('sane'),o,90,60+sy,kz+55,120,70,20,M('sane',FRAME));
+  pg=part('stul');
+  box(pg,o,15+tx,75+sy,kz+75,270,40,16,M('stul',TABLE));
+  [85,95,105].forEach(y=>{const a=V(o,15+tx,y+sy,kz+91),b=V(o,285+tx,y+sy,kz+91);el(pg,'line',{x1:f(a[0]),y1:f(a[1]),x2:f(b[0]),y2:f(b[1]),stroke:EDGE,'stroke-width':sw(o)});});
+  if(opt.work)box(g,o,120+tx,80+sy,kz+91,60,30,25,WORK);
+  if(vert){
+    cylZ(g,o,150,90,246,262,24,TOOLM);
+    cylZ(part('vreteno'),o,150,90,262,300,14,M('vreteno',SPIN));
+    box(part('vretenik'),o,105,50,300,90,125,48,M('vretenik',FRAME));
+  }
+  return {kz,sy,tx};}
+
+// vodorovná frézka: stejné rozměry, stroj otočený o 90° (stojan vlevo, vřeteno míří doprava)
+const HX=(x,y,z)=>[225-y,x,z];
+function konzolaH(g,o,opt){
+  const kz=120+(opt.kz||0), sy=opt.sy||0, tx=opt.tx||0;
+  const M=(id,m)=>opt.hi===id?HI:m;
+  const part=id=>{const pg=el(g,'g',{});if(opt.click){pg.setAttribute('class','hit');pg.addEventListener('click',()=>opt.click(id));}return pg;};
+  const B=(p,x,y,z,w,d,h,m)=>box(p,o,225-(y+d),x,z,d,w,h,m);
+  B(part('deska'),0,0,0,300,230,18,M('deska',FRAME));
+  B(part('stojan'),95,150,18,110,75,300,M('stojan',FRAME));
+  let pg=part('konzola');
+  B(pg,140,70,18,20,20,kz-18,M('konzola',SPIN));
+  B(pg,75,50,kz,150,100,55,M('konzola',FRAME));
+  B(part('sane'),90,60+sy,kz+55,120,70,20,M('sane',FRAME));
+  pg=part('stul');
+  B(pg,15+tx,75+sy,kz+75,270,40,16,M('stul',TABLE));
+  [85,95,105].forEach(y=>{const a=V(o,...HX(15+tx,y+sy,kz+91)),b=V(o,...HX(285+tx,y+sy,kz+91));el(pg,'line',{x1:f(a[0]),y1:f(a[1]),x2:f(b[0]),y2:f(b[1]),stroke:EDGE,'stroke-width':sw(o)});});
+  if(opt.work)B(g,120+tx,80+sy,kz+91,60,30,25,WORK);
+  cylX(part('vreteno'),o,150,275,75,85,18,M('vreteno',SPIN));
+  cylX(part('trn'),o,150,275,85,110,7,M('trn',SPIN));
+  cylX(g,o,150,275,110,155,24,TOOLM);
+  cylX(part('trn'),o,150,275,155,195,7,M('trn',SPIN));
+  B(part('podpera'),135,25,262,30,15,56,M('podpera',FRAME));
+  B(part('rameno'),120,20,318,60,205,30,M('rameno',FRAME));
+  return {kz,sy,tx};}
+function konzola(g,o,opt){return opt.vert?konzolaV(g,o,opt):konzolaH(g,o,opt);}
+
+/* ---------- model: stolová frézka (i vertikální obráběcí centrum) ---------- */
+function stolova(g,o,opt){
+  const tx=opt.tx||0, sy=opt.sy||0, vz=215+(opt.vz||0), M=(id,m)=>opt.hi===id?HI:m;
+  box(g,o,0,0,0,360,190,40,FRAME);
+  box(g,o,130,150,40,100,70,340,FRAME);
+  box(g,o,60,20+sy,40,240,100,20,M('sane',FRAME));
+  const tg=el(g,'g',{});
+  box(tg,o,40+tx,35+sy,60,280,70,16,M('stul',TABLE));
+  [50,70,90].forEach(y=>{const a=V(o,40+tx,y+sy,76),b=V(o,320+tx,y+sy,76);el(tg,'line',{x1:f(a[0]),y1:f(a[1]),x2:f(b[0]),y2:f(b[1]),stroke:EDGE,'stroke-width':sw(o)});});
+  box(g,o,150+tx,55+sy,76,60,30,40,WORK);
+  cylZ(g,o,180,75,vz-56,vz-40,22,TOOLM);
+  cylZ(g,o,180,75,vz-40,vz,14,M('vretenik',SPIN));
+  box(g,o,140,30,vz,80,120,60,M('vretenik',FRAME));
+  return {tx,sy,vz};}
+
+/* ---------- model: portálová frézka ---------- */
+function portal(g,o,opt){
+  const tx=opt.tx||0, vy=80+(opt.vy||0), vz=135+(opt.vz||0);
+  box(g,o,200,175,0,50,40,330,FRAME);
+  box(g,o,0,40,0,460,120,30,FRAME);
+  box(g,o,60+tx,50,30,240,100,16,TABLE);
+  box(g,o,120+tx,70,46,120,60,50,WORK);
+  cylZ(g,o,225,vy+20,vz-16,vz,22,TOOLM);
+  cylZ(g,o,225,vy+20,vz,250,13,SPIN);
+  box(g,o,205,vy,250,40,40,80,FRAME);
+  box(g,o,200,-25,330,50,240,40,FRAME);
+  box(el(g,'g',{opacity:.55}),o,200,-25,0,50,40,330,FRAME);
+  return {tx,vy,vz};}
+
+/* ---------- model: horizontální obráběcí centrum ---------- */
+function horizontal(g,o,opt){
+  const sx=opt.sx||0, vy=150+(opt.vy||0), zz=opt.zz||0, phi=opt.phi||0, M=(id,m)=>opt.hi===id?HI:m;
+  box(g,o,0,0,0,380,260,40,FRAME);
+  box(g,o,110+sx,200,40,160,50,300,M('stojan',FRAME));
+  box(g,o,125+sx,150,vy,130,50,80,M('vretenik',FRAME));
+  cylY(g,o,190+sx,vy+40,120,150,16,M('vretenik',SPIN));
+  cylY(g,o,190+sx,vy+40,105,120,22,TOOLM);
+  box(g,o,70,10+zz,40,240,120,20,M('sane',FRAME));
+  cylZ(g,o,190,70+zz,60,80,70,M('stul',TABLE));
+  const c=Math.cos(phi), s=Math.sin(phi), R=(u,v)=>[190+u*c-v*s,70+zz+u*s+v*c];
+  prism(g,o,[R(-40,-30),R(40,-30),R(40,30),R(-40,30)],80,90,WORK);
+  return {sx,vy,zz};}
+
+/* ---------- obrázky: vodorovná, svislá, univerzální ---------- */
+(function(){
+konzola($('fVod'),[108,232,0.5],{vert:false,work:true});
+konzola($('fSvi'),[108,232,0.5],{vert:true,work:true});
+const s=$('fUni'), C=[200,120], ang=-20*Math.PI/180;
+el(s,'rect',{x:130,y:60,width:140,height:120,fill:FRAME[0],stroke:EDGE});
+el(s,'circle',{cx:C[0],cy:C[1],r:52,fill:FRAME[2],stroke:EDGE});
+el(s,'rect',{x:40,y:92,width:320,height:56,fill:'none',stroke:LEAD,'stroke-width':1.5,'stroke-dasharray':'7 5'});
+const g=el(s,'g',{transform:'rotate('+f(ang*180/Math.PI)+' '+C[0]+' '+C[1]+')'});
+el(g,'rect',{x:40,y:92,width:320,height:56,fill:TABLE[1],stroke:EDGE});
+[106,120,134].forEach(y=>el(g,'line',{x1:40,y1:y,x2:360,y2:y,stroke:EDGE,'stroke-width':1.5}));
+el(s,'line',{x1:C[0]-180,y1:C[1],x2:C[0]+180,y2:C[1],stroke:LEAD,'stroke-width':1.2,'stroke-dasharray':'18 5 3 5'});
+el(s,'circle',{cx:C[0],cy:C[1],r:5,fill:LEAD});
+const r=150, a0=-0.02, a1=ang+0.02;
+el(s,'path',{d:'M'+f(C[0]+r*Math.cos(a0))+' '+f(C[1]+r*Math.sin(a0))+' A'+r+' '+r+' 0 0 0 '+f(C[0]+r*Math.cos(a1))+' '+f(C[1]+r*Math.sin(a1)),fill:'none',stroke:CUT,'stroke-width':3});
+arrowHead(s,C[0]+r*Math.cos(a1+0.08),C[1]+r*Math.sin(a1+0.08),C[0]+r*Math.cos(a1-0.02),C[1]+r*Math.sin(a1-0.02),CUT);
+})();
+
+/* ---------- PRVEK 1 — klikací části konzolové frézky ---------- */
+(function(){
+const svg=$('svgC'), O=[110,445,1];
+const PARTS={
+ vert:[
+  ['deska','Základová deska',[40,0,9],'Základová deska nese stojan a podpírá pohybový šroub konzoly. Frézku spojuje se základem.'],
+  ['stojan','Stojan',[205,200,250],'Stojan je litinový skříňový nosič, uvnitř vyztužený žebry. Na přední stěně má svislé vedení pro konzolu, nahoře nese vřeteník.'],
+  ['konzola','Konzola',[90,50,147],'Konzola je litinový odlitek, který se posouvá nahoru a dolů ve svislém vedení stojanu. Podpírá a přestavuje ji pohybový šroub. Nastavuje výšku obrobku.'],
+  ['sane','Příčné saně',[205,60,185],'Příčné saně jsou uložené ve vodorovném vedení konzoly. Posouvají stůl příčně — k obsluze a od ní.'],
+  ['stul','Podélný stůl',[30,75,203],'Podélný stůl se posouvá ve vedení saní podélně. Obrobek se na stůl upíná za T-drážky.'],
+  ['vretenik','Vřeteník',[190,50,324],'Vřeteník nese uložení vřetena a převody otáček. U svislé frézky je na horní části stojanu, u některých strojů ho lze natáčet.'],
+  ['vreteno','Vřeteno',[164,90,282],'Vřeteno se otáčí a nese nástroj — koná řezný pohyb. U svislé frézky je vřeteno svislé a fréza obrábí čelem i obvodem.']],
+ hor:[
+  ['deska','Základová deska',[40,0,9],'Základová deska nese stojan a podpírá pohybový šroub konzoly. Frézku spojuje se základem.'],
+  ['stojan','Stojan',[95,200,300],'Stojan je litinový skříňový nosič, uvnitř vyztužený žebry. Na přední stěně má svislé vedení pro konzolu, uvnitř je uložené vřeteno.'],
+  ['konzola','Konzola',[90,50,147],'Konzola je litinový odlitek, který se posouvá nahoru a dolů ve svislém vedení stojanu. Podpírá a přestavuje ji pohybový šroub. Nastavuje výšku obrobku.'],
+  ['sane','Příčné saně',[205,60,185],'Příčné saně jsou uložené ve vodorovném vedení konzoly. Posouvají stůl příčně — k obsluze a od ní.'],
+  ['stul','Podélný stůl',[30,75,203],'Podélný stůl se posouvá ve vedení saní podélně. Obrobek se na stůl upíná za T-drážky.'],
+  ['vreteno','Vřeteno',[150,145,293],'Vřeteno je uložené ve stojanu vodorovně a koná řezný pohyb. Do vřetena se upíná frézovací trn.'],
+  ['trn','Frézovací trn',[150,50,282],'Frézovací trn nese nástrčnou válcovou nebo kotoučovou frézu. Jeden konec trnu drží vřeteno, druhý podpěra.'],
+  ['podpera','Podpěra trnu',[165,25,290],'Podpěra s ložiskem drží volný konec dlouhého trnu. Trn se pod řeznou silou méně prohýbá.'],
+  ['rameno','Výsuvné rameno',[180,20,340],'Výsuvné rameno je uložené ve vedení v horní části stojanu a vysouvá se podle délky trnu. Při frézování těžkých obrobků se spojuje s konzolou výztuhami.']]};
+const st={m:'vert',sel:'konzola'};
+function draw(){
+  svg.innerHTML='';
+  const list=PARTS[st.m];
+  if(!list.some(p=>p[0]===st.sel))st.sel='konzola';
+  konzola(svg,O,{vert:st.m==='vert',work:false,hi:st.sel,click:id=>{st.sel=id;draw();}});
+  const sorted=list.map(p=>({p,a:V(O,...(st.m==='hor'?HX(...p[2]):p[2]))})).sort((u,v)=>u.a[1]-v.a[1]);
+  const gap=Math.min(48,400/sorted.length), y0=230-gap*(sorted.length-1)/2;
+  sorted.forEach(({p,a},i)=>{const y=y0+i*gap, on=p[0]===st.sel;
+    el(svg,'line',{x1:f(a[0]),y1:f(a[1]),x2:612,y2:f(y),stroke:on?CUT:LEAD,'stroke-width':on?2:1.2});
+    el(svg,'circle',{cx:f(a[0]),cy:f(a[1]),r:4,fill:on?CUT:LEAD});
+    const lg=el(svg,'g',{class:'hit'});lg.addEventListener('click',()=>{st.sel=p[0];draw();});
+    el(lg,'rect',{x:612,y:f(y-16),width:240,height:32,rx:16,fill:on?CUT:'#0d121a',stroke:on?CUT:'#263040'});
+    const t=el(lg,'text',{x:632,y:f(y+5),fill:on?'#0d121a':'#eaf2fa','font-family':'Quicksand,sans-serif','font-weight':700,'font-size':15});t.textContent=p[1];});
+  const cur=list.find(p=>p[0]===st.sel);
+  $('cT').textContent=cur[1];$('cP').textContent=nb(cur[3]);}
+makeBtns($('cBtns'),[['vert','Svislá'],['hor','Vodorovná']],st,'m',draw);
+draw();
+})();
+
+/* ---------- PRVEK 2 — animace pohybů konzolové frézky ---------- */
+(function(){
+const svg=$('svgK'), O=[330,430,1];
+const M={
+ x:{n:'Podélný stůl',p:'Podélný stůl se posouvá ve vedení příčných saní. Obrobek se pohybuje podélně — v tomto směru se obvykle frézuje s posuvem.'},
+ y:{n:'Příčné saně',p:'Příčné saně se posouvají ve vedení konzoly a nesou s sebou stůl. Obrobek se přestavuje příčně, například na další dráhu frézy.'},
+ z:{n:'Konzola',p:'Konzola se posouvá ve svislém vedení stojanu i se saněmi a stolem. Nastavuje se jí výška obrobku vůči fréze, a tím hloubka řezu.'},
+ all:{n:'Všechny pohyby',p:'Stůl, saně a konzola se pohybují nezávisle. Obrobek se tak pohybuje ve třech na sebe kolmých směrech, fréza se jen otáčí.'}};
+const HIP={x:'stul',y:'sane',z:'konzola'};
+const st={m:'x'};
+let t=0,last=null;
+function draw(){
+  svg.innerHTML='';const m=st.m, A=m==='all';
+  const tx=(m==='x'||A)?55*Math.sin(t*1.1):0, sy=(m==='y'||A)?20*Math.sin(t*0.9+1):0, kz=(m==='z'||A)?-8+12*Math.sin(t*0.8+2):0;
+  const r=konzola(svg,O,{vert:true,work:true,tx,sy,kz,hi:A?null:HIP[m]});
+  if(m==='x'||A)darrow(svg,V(O,300+r.tx,95+r.sy,r.kz+83),V(O,370+r.tx,95+r.sy,r.kz+83),BLUE);
+  if(m==='y'||A)darrow(svg,V(O,240,20+r.sy,r.kz+65),V(O,240,150+r.sy,r.kz+65),BLUE);
+  if(m==='z'||A)darrow(svg,V(O,40,50,r.kz-10),V(O,40,50,r.kz+70),BLUE);
+  $('kT').textContent=M[m].n;$('kP').textContent=nb(M[m].p);}
+makeBtns($('kBtns'),[['x','Stůl'],['y','Saně'],['z','Konzola'],['all','Vše']],st,'m',()=>{t=0;draw();});
+function loop(ts){if(last!==null)t+=Math.min(0.05,(ts-last)/1000);last=ts;draw();requestAnimationFrame(loop);}
+if(reduce)draw();else requestAnimationFrame(loop);
+})();
+
+/* ---------- PRVEK 3 — animace stolové a portálové frézky ---------- */
+(function(){
+const svg=$('svgP');
+const M={
+ stol:{n:'Stolová frézka',p:'Stůl na loži pohybuje obrobkem podélně, saně příčně. Vřeteník s nástrojem se pohybuje svisle po stojanu. Stůl je podepřený ložem, proto stolová frézka nese těžší obrobky než konzolová.'},
+ port:{n:'Portálová frézka',p:'Stůl s obrobkem se pohybuje jen podélně po dlouhém loži. Vřeteník se pohybuje po příčníku příčně a vřeteno se vysouvá svisle. Portál obklopuje stůl z obou stran a nese velké a těžké obrobky.'}};
+const st={m:'stol'};
+let t=0,last=null;
+function draw(){
+  svg.innerHTML='';
+  if(st.m==='stol'){const O=[310,425,0.9];
+    const r=stolova(svg,O,{tx:60*Math.sin(t),sy:20*Math.sin(t*0.7+1),vz:20*Math.sin(t*0.5)});
+    darrow(svg,V(O,330+r.tx,70+r.sy,68),V(O,400+r.tx,70+r.sy,68),BLUE);
+    darrow(svg,V(O,325,15+r.sy,50),V(O,325,135+r.sy,50),BLUE);
+    darrow(svg,V(O,250,40,r.vz-10),V(O,250,40,r.vz+70),GREEN);
+  }else{const O=[230,425,0.9];
+    const r=portal(svg,O,{tx:40+80*Math.sin(t*0.8),vy:45*Math.sin(t*0.6),vz:12*Math.sin(t*0.9)});
+    darrow(svg,V(O,310+r.tx,100,38),V(O,380+r.tx,100,38),BLUE);
+    darrow(svg,V(O,225,-10,385),V(O,225,200,385),GREEN);
+    darrow(svg,V(O,265,r.vy+20,r.vz-20),V(O,265,r.vy+20,r.vz+50),GREEN);}
+  $('pT').textContent=M[st.m].n;$('pP').textContent=nb(M[st.m].p);}
+makeBtns($('pBtns'),[['stol','Stolová'],['port','Portálová']],st,'m',()=>{t=0;draw();});
+function loop(ts){if(last!==null)t+=Math.min(0.05,(ts-last)/1000);last=ts;draw();requestAnimationFrame(loop);}
+if(reduce)draw();else requestAnimationFrame(loop);
+})();
+
+/* ---------- PRVEK 4 — osy obráběcího centra ---------- */
+(function(){
+const svg=$('svgO');
+const ROT='Kladný smysl otáčení určuje pravidlo pravé ruky: palec ukazuje kladný směr osy, prsty smysl otáčení.';
+const D={
+ vert:{dir:{X:[1,0,0],Y:[0,1,0],Z:[0,0,1]}, part:{X:'stul',Y:'sane',Z:'vretenik'},
+  txt:{X:'Osa X leží v rovině upnutí obrobku a vede podél delší strany stolu. Ve směru X se pohybuje stůl.',
+       Y:'Osa Y doplňuje osy X a Z podle pravidla pravé ruky. Ve směru Y se pohybují saně se stolem.',
+       Z:'Osa Z je rovnoběžná se svislým vřetenem. Kladný směr vede od obrobku k nástroji. Ve směru Z se pohybuje vřeteník.',
+       A:'Osa A je otáčení kolem osy X. Tříosé vertikální centrum otočné osy nemá. Pětiosé centrum má otočně naklápěcí stůl, který obrobek naklápí kolem osy A. '+ROT,
+       B:'Osa B je otáčení kolem osy Y. U pětiosých center se kolem osy B naklápí stůl nebo vřeteník. '+ROT,
+       C:'Osa C je otáčení kolem osy Z. U pětiosého centra se kolem osy C otáčí kruhový stůl s obrobkem. '+ROT}},
+ hor:{dir:{X:[-1,0,0],Y:[0,0,1],Z:[0,1,0]}, part:{X:'stojan',Y:'vretenik',Z:'sane',B:'stul'},
+  txt:{X:'Osa X je vodorovná a kolmá k ose vřetena. Kladný směr platí při pohledu od vřetena k obrobku doprava. Ve směru X se pohybuje stojan s vřeteníkem.',
+       Y:'Osa Y je svislá a doplňuje osy X a Z podle pravidla pravé ruky. Ve směru Y se pohybuje vřeteník po stojanu.',
+       Z:'Osa Z je rovnoběžná s vodorovným vřetenem. Kladný směr vede od obrobku k nástroji. Ve směru Z se pohybují saně s otočným stolem.',
+       A:'Osa A je otáčení kolem osy X. Horizontální centrum na schématu ji nemá, pětiosé centrum přidává naklápění stolu nebo vřeteníku. '+ROT,
+       B:'Osa B je otáčení kolem svislé osy Y — otáčí se otočný stůl. Obrobek se natočí k vřetenu jinou stranou a obrobí se z více stran na jedno upnutí. '+ROT,
+       C:'Osa C je otáčení kolem osy Z. Horizontální centrum na schématu ji nemá. '+ROT}}};
+const BASIS={X:[[0,1,0],[0,0,1]],Y:[[0,0,1],[1,0,0]],Z:[[1,0,0],[0,1,0]]};
+const ROTOF={A:'X',B:'Y',C:'Z'};
+const st={m:'vert',sel:'Z'};
+let t=0,last=null;
+const add=(a,b,k)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k];
+function draw(){
+  svg.innerHTML='';const d=D[st.m], hi=d.part[st.sel]||null, w=hi?Math.sin(t*1.4):0;
+  if(st.m==='vert'){const O=[90,425,0.9];
+    stolova(svg,O,{hi,tx:hi==='stul'?45*w:0,sy:hi==='sane'?18*w:0,vz:hi==='vretenik'?18*w:0});
+  }else{const O=[90,420,0.9];
+    horizontal(svg,O,{hi,sx:hi==='stojan'?30*w:0,vy:hi==='vretenik'?25*w:0,zz:hi==='sane'?20*w:0,phi:hi==='stul'?0.6*w:0});}
+  // soustava os
+  const O=[700,330,1], c0=[0,0,0], L=150;
+  ['X','Y','Z'].forEach(k=>{const v=d.dir[k], on=st.sel===k, a=V(O,...c0), b=V(O,...add(c0,v,v[1]?L*1.5:L));
+    el(svg,'line',{x1:f(a[0]),y1:f(a[1]),x2:f(b[0]),y2:f(b[1]),stroke:on?CUT:ACC,'stroke-width':on?4:3,'stroke-linecap':'round'});
+    arrowHead(svg,a[0],a[1],b[0],b[1],on?CUT:ACC);});
+  ['A','B','C'].forEach(k=>{const ax=ROTOF[k], v=d.dir[ax], on=st.sel===k, sg=v[0]+v[1]+v[2];
+    const lin=Object.keys(BASIS).find(q=>(q==='X'&&v[0])||(q==='Y'&&v[1])||(q==='Z'&&v[2]));
+    let [u,w2]=BASIS[lin]; if(sg<0){const tmp=u;u=w2;w2=tmp;}
+    const cen=add(c0,v,(v[1]?L*1.5:L)*0.62), r=v[1]?30:26, q=[];
+    for(let a=0.15*Math.PI;a<=1.75*Math.PI;a+=0.05){q.push(V(O,...add(add(cen,u,r*Math.cos(a)),w2,r*Math.sin(a))));}
+    el(svg,'polyline',{points:pts(q),fill:'none',stroke:on?CUT:GREEN,'stroke-width':on?4:2.5,'stroke-linecap':'round'});
+    arrowHead(svg,q[q.length-3][0],q[q.length-3][1],q[q.length-1][0],q[q.length-1][1],on?CUT:GREEN);});
+  // popisky (klikací)
+  const LAB={};
+  ['X','Y','Z'].forEach(k=>{const v=d.dir[k];LAB[k]=V(O,...add(c0,v,(v[1]?L*1.5:L)+(v[1]?40:26)));});
+  const segs=['X','Y','Z'].map(k=>{const v=d.dir[k];return [V(O,...c0),V(O,...add(c0,v,v[1]?L*1.5:L))];});
+  const dseg=(p,[a,b])=>{const vx=b[0]-a[0],vy=b[1]-a[1],t2=Math.max(0,Math.min(1,((p[0]-a[0])*vx+(p[1]-a[1])*vy)/(vx*vx+vy*vy)));return Math.hypot(p[0]-a[0]-t2*vx,p[1]-a[1]-t2*vy);};
+  const arcs={};
+  ['A','B','C'].forEach(k=>{const ax=ROTOF[k], v=d.dir[ax];let [u,w2]=BASIS[ax];if(v[0]+v[1]+v[2]<0){const tmp=u;u=w2;w2=tmp;}
+    arcs[k]={cen:add(c0,v,(v[1]?L*1.5:L)*0.62),u,w2,r:v[1]?30:26};});
+  const obst=()=>Object.values(LAB);
+  ['A','B','C'].forEach(k=>{const A=arcs[k];let best=null,bs=-1;
+    for(let i=0;i<16;i++){const a=i/16*TAU, p=V(O,...add(add(A.cen,A.u,(A.r+34)*Math.cos(a)),A.w2,(A.r+34)*Math.sin(a)));
+      let sc=Math.min(...segs.map(sg=>dseg(p,sg)));
+      Object.keys(arcs).forEach(q=>{if(q!==k){const c=V(O,...arcs[q].cen);sc=Math.min(sc,Math.hypot(p[0]-c[0],p[1]-c[1])-arcs[q].r-8);}});
+      obst().forEach(q=>{sc=Math.min(sc,Math.hypot(p[0]-q[0],p[1]-q[1])-20);});
+      if(sc>bs){bs=sc;best=p;}}
+    LAB[k]=best;});
+  Object.keys(LAB).forEach(k=>{const p=LAB[k], on=st.sel===k, rot='ABC'.includes(k);
+    const g=el(svg,'g',{class:'hit'});g.addEventListener('click',()=>{st.sel=k;draw();});
+    el(g,'circle',{cx:f(p[0]),cy:f(p[1]),r:17,fill:on?CUT:'#0d121a',stroke:on?CUT:(rot?GREEN:ACC),'stroke-width':2});
+    const tx=el(g,'text',{x:f(p[0]),y:f(p[1]+6),'text-anchor':'middle',fill:on?'#0d121a':'#eaf2fa','font-family':'Quicksand,sans-serif','font-weight':700,'font-size':17});tx.textContent=k;});
+  $('oT').textContent=(('ABC'.includes(st.sel))?'Otočná osa ':'Osa ')+st.sel;$('oP').textContent=nb(d.txt[st.sel]);}
+makeBtns($('oBtns'),[['vert','Vertikální'],['hor','Horizontální']],st,'m',draw);
+function loop(ts){if(last!==null)t+=Math.min(0.05,(ts-last)/1000);last=ts;draw();requestAnimationFrame(loop);}
+if(reduce)draw();else requestAnimationFrame(loop);
+})();
+})();
+</script>
+<!-- stt-novinka:start -->
+<style>
+.stt-novinka{display:inline-block;margin-left:.5em;padding:.15em .55em;
+border-radius:999px;font-size:.62em;font-weight:700;letter-spacing:.04em;
+text-transform:uppercase;vertical-align:middle;background:#e8590c;color:#fff;
+font-family:inherit;line-height:1.6}
+</style>
+<script>
+(function(){
+  var d = document.body && document.body.dataset.firstSeen;
+  if (!d) return;
+  var seen = new Date(d + "T00:00:00");
+  if (isNaN(seen)) return;
+  if (Date.now() - seen.getTime() >= 30 * 864e5) return;
+  var run = function(){
+    var h = document.querySelector("h1");
+    if (!h || h.querySelector(".stt-novinka")) return;
+    var s = document.createElement("span");
+    s.className = "stt-novinka";
+    s.textContent = "Novinka";
+    h.appendChild(s);
+  };
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", run);
+  else run();
+})();
+</script>
+<!-- stt-novinka:end -->
+</body>
+</html>

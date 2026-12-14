@@ -28,15 +28,15 @@
   "index": {
     "badge": false,
     "category": "",
-    "content_hash": "6f01e2a3b0dacfcf9419feb9ab906b95b6bf96b4800458a437ce4a1a81766eb7",
+    "content_hash": "ac88d98415b8303b2e985e6d9a0570f3ed621470a43080344493e1f23cf7aef5",
     "file": "index.html",
     "first_seen": "2026-08-09",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Přibyla karta CNC simulátor – frézování v G-kódu.",
     "title": "Interaktivní výuka STT",
-    "written_hash": "6f01e2a3b0dacfcf9419feb9ab906b95b6bf96b4800458a437ce4a1a81766eb7"
+    "written_hash": "ac88d98415b8303b2e985e6d9a0570f3ed621470a43080344493e1f23cf7aef5"
   },
   "koroze/bludne-proudy/koroze-bludnymi-proudy": {
     "badge": false,
@@ -93,15 +93,15 @@
   "koroze/index": {
     "badge": false,
     "category": "koroze",
-    "content_hash": "1429325938fc949ae54bf4a9bb1143aba07df28455045861943cd884444a0c2c",
+    "content_hash": "5417cd0448cc11d167264cdbc8d809a0097e4cc0b0984c5dcd342396a05bb4f0",
     "file": "koroze/index.html",
     "first_seen": "2026-08-09",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Štítky kapitol sjednoceny na Výklad · Schéma · Animace · Interaktivní.",
     "title": "Koroze kovů",
-    "written_hash": "1429325938fc949ae54bf4a9bb1143aba07df28455045861943cd884444a0c2c"
+    "written_hash": "5417cd0448cc11d167264cdbc8d809a0097e4cc0b0984c5dcd342396a05bb4f0"
   },
   "koroze/koroze-pod-napetim/koroze-pod-napetim": {
     "badge": false,
@@ -249,41 +249,41 @@
   "o-projektu": {
     "badge": false,
     "category": "",
-    "content_hash": "adab878d633fd528608144daf6c4dc75b621f02240cad5df40a37e66f9ca24b4",
+    "content_hash": "5f3b74534bbe8774d77b0d032984739e3886f5164da5358e0825bb8b82be24fa",
     "file": "o-projektu.html",
     "first_seen": "2026-08-09",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Sjednocena typografie textu.",
     "title": "O projektu",
-    "written_hash": "adab878d633fd528608144daf6c4dc75b621f02240cad5df40a37e66f9ca24b4"
+    "written_hash": "5f3b74534bbe8774d77b0d032984739e3886f5164da5358e0825bb8b82be24fa"
   },
   "obrabeni/brouseni/index": {
     "badge": true,
     "category": "obrabeni",
-    "content_hash": "46b2c9d280d6099827fc6d8a34030a3ab243db31354cd49167d84d5977c2c47f",
+    "content_hash": "5e429a8a6922967b4da21cd036d1ee506b4258ded528142672158b20406a4750",
     "file": "obrabeni/brouseni/index.html",
     "first_seen": "2026-11-09",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník skupiny s kapitolami o charakteristice broušení, brusném nástroji, operacích, bruskách a strojním čase.",
     "title": "Broušení",
-    "written_hash": "6c06a0a9f0f1fb969381ff14c3fde6d57f117a4bc4feb773b6cf3232d3e80db7"
+    "written_hash": "6d128b1d82541a6499f1ba35293c10028c258fdac59cbc2197766190820d2f1e"
   },
   "obrabeni/dokoncovaci/index": {
     "badge": true,
     "category": "obrabeni",
-    "content_hash": "e1564901dab73a791d32b7dbe4302914dc4ff5f5d70f409ff54ad2639aed5ca4",
+    "content_hash": "6b00b7d02999256c2841577b2456775803656d51d10f8f1b2ee19ffe1306f4ee",
     "file": "obrabeni/dokoncovaci/index.html",
     "first_seen": "2026-11-09",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník skupiny s kapitolami o abrazivním dokončování a dokončování tvářením.",
     "title": "Dokončovací technologie",
-    "written_hash": "6d9ebf0203804b2c27270becc7486c01ab71224773a8e5c14de349281c99eb43"
+    "written_hash": "ae9b98ea451bc21c2d1f26b54398018e942e5b67267973a7c0fef8d0d48e5c15"
   },
   "obrabeni/frezovani/charakteristika": {
     "badge": true,
@@ -314,15 +314,15 @@
   "obrabeni/frezovani/index": {
     "badge": true,
     "category": "obrabeni",
-    "content_hash": "ba58fde2bc763ee4409fc29c2a12b34a978e318ceb20ab11148f435b5c348f67",
+    "content_hash": "28ed6ee88bf553398a48dc6637d73e971841db72570e598d45507c137a6a2cc9",
     "file": "obrabeni/frezovani/index.html",
     "first_seen": "2026-11-09",
     "hash_version": 2,
-    "last_changed": "2026-12-08",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník skupiny s kapitolami o charakteristice frézování, typech fréz, operacích, strojním čase a frézkách.",
     "title": "Frézování",
-    "written_hash": "5c241945fb430eaf61c84212c010bd2ca32d13cba05ddb601330b5ed7890f89e"
+    "written_hash": "4e38846099fb26118936bf8fca475cee41adddb7d9b117b4c1dedf24a8d4f1c0"
   },
   "obrabeni/frezovani/operace": {
     "badge": true,
@@ -336,6 +336,19 @@
     "note": "Dráhy frézy u rovinných ploch, výjezd zubu z obrobku, osazení, animace plné drážky × trochoidního frézování a zanoření kolmo, po rampě a po spirále, najetí na konturu a vnější × vnitřní kontura.",
     "title": "Frézovací operace",
     "written_hash": "1dca3209355082f564a1adfe163db6b0daa385bb8130e6f302bd6c72baf1967c"
+  },
+  "obrabeni/frezovani/stroje": {
+    "badge": true,
+    "category": "obrabeni",
+    "content_hash": "9037d7b1fa078d738bff5b8e2f5a262c807b1e6628f1d4c38c304c2186ca310c",
+    "file": "obrabeni/frezovani/stroje.html",
+    "first_seen": "2026-12-14",
+    "hash_version": 2,
+    "last_changed": "2026-12-14",
+    "locked": false,
+    "note": "Vodorovná, svislá a univerzální frézka, klikací schéma hlavních částí, animace pohybů konzolové, stolové a portálové frézky a klikací osy obráběcích center.",
+    "title": "Frézky",
+    "written_hash": "c201750079ccd4fe5f4353115e0eed8a924ddde235f5602c02f8586b97d28470"
   },
   "obrabeni/frezovani/strojni-cas": {
     "badge": true,
@@ -353,80 +366,80 @@
   "obrabeni/index": {
     "badge": true,
     "category": "obrabeni",
-    "content_hash": "b637509e11343d82a5c2eed3f8acf2c8dd02d486ede4bd6ff00da1fdba239cbc",
+    "content_hash": "2394b90268997f2d7c52c7ea8e65edc11667d639f7c5a484c4165ed1ad35c65d",
     "file": "obrabeni/index.html",
     "first_seen": "2026-11-09",
     "hash_version": 2,
-    "last_changed": "2026-12-02",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník nové kapitoly s deseti skupinami od základů obrábění po výrobu závitů a ozubených kol.",
     "title": "Obrábění",
-    "written_hash": "bdc395d4f07f3767910183cdd82a064f356a1d58c7b7ebf38e5b25b5629d6fde"
+    "written_hash": "debcf4b3cb1f122c34159dc44d5410d9c0c7c037b6a0d29802fc7470443d1598"
   },
   "obrabeni/nekonvencni/index": {
     "badge": true,
     "category": "obrabeni",
-    "content_hash": "9b1328194d8513a9c41862b5daa55338baa9d0820bbaf6bfeacb214e7fc77342",
+    "content_hash": "9d37dd41f25333fa40a86c085b25f200ea48aa8adec1ea272c3aed9f631a5ef8",
     "file": "obrabeni/nekonvencni/index.html",
     "first_seen": "2026-11-09",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník skupiny s kapitolami o elektroerozivním, elektrochemickém a chemickém obrábění, paprskových metodách, vodním paprsku a ultrazvuku.",
     "title": "Nekonvenční technologie",
-    "written_hash": "ceb996dc15fb4183f41d54c081a7630c68600f18f062655bb3643819f837d009"
+    "written_hash": "b565b0ac3c659e6b72d37171b890d8427a9b247cdbf0ff47c1366732635fc3ac"
   },
   "obrabeni/ozubeni/index": {
     "badge": true,
     "category": "obrabeni",
-    "content_hash": "7bd57c2e82af9e5d512626642ae060236f7229f2ae4b8d0831b2a1e49451a2ef",
+    "content_hash": "399e4e864b20c3270fb24e6b709397bcae9a7c2954ef30a66e3c6cb5eb88bb9f",
     "file": "obrabeni/ozubeni/index.html",
     "first_seen": "2026-11-09",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník skupiny s kapitolami o dělicích a odvalovacích metodách a dokončování ozubení.",
     "title": "Výroba ozubených kol",
-    "written_hash": "910d488885073740356c55ac63216d765ad3570793456c44c484aecdedc91c53"
+    "written_hash": "9ec7f0007c236be5fff50a8e203415c9ba9d275d4d8b0e3fe3011d5a60af3787"
   },
   "obrabeni/primocare/index": {
     "badge": true,
     "category": "obrabeni",
-    "content_hash": "eaebf2c1a7933eb440d9a7a49915f4c56012058990751e43d658992c7de44f46",
+    "content_hash": "d22e61d2eeb8599e069cdf2164ae99ab3ab03a5682aefea07cd97b01dfea0adc",
     "file": "obrabeni/primocare/index.html",
     "first_seen": "2026-11-09",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník skupiny s kapitolami o hoblování, obrážení, protahování a protlačování.",
     "title": "Přímočaré obrábění",
-    "written_hash": "75f32d840fc2e85d57082438cf784b2ed489c3336ccd8dc0315d4e896b7925d3"
+    "written_hash": "fb2c264bfa97df0c9d4ccea9a85a84d7a8fd7122f60ae614ddb053182ba68f2a"
   },
   "obrabeni/soustruzeni/index": {
     "badge": true,
     "category": "obrabeni",
-    "content_hash": "8c0da3bef3ee68ad89a1535e8547070317a097d446dc58a4f4f910e62c5706d4",
+    "content_hash": "5b1de3be7a19e644b289cbcd609f9898528e3e1e1be8a5d4d09a0eb0b47153a5",
     "file": "obrabeni/soustruzeni/index.html",
     "first_seen": "2026-11-09",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník skupiny s kapitolami o charakteristice soustružení, nožích a značení VBD, operacích, strojním čase a soustruzích.",
     "title": "Soustružení",
-    "written_hash": "8a316049a3f65382ac793e9288d06674882fee1acce352b98764e7c1a0938b11"
+    "written_hash": "a87f688dc5096f4e8ec07212a2a6ec052f6c1f37e1651f542e1b8e642318677d"
   },
   "obrabeni/vrtani/index": {
     "badge": true,
     "category": "obrabeni",
-    "content_hash": "7808587e68799ab2f235b31bb6e6755c429a44b043fe98d90972fa27370c5347",
+    "content_hash": "48bb779bf1a560723bd7777cd79239b1a40cc3605bef18a7e41bcfe8682f0208",
     "file": "obrabeni/vrtani/index.html",
     "first_seen": "2026-11-09",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník skupiny s kapitolami o vrtání, vyhrubování, vystružování, zahlubování, vyvrtávání, strojním čase a vrtačkách.",
     "title": "Vrtání a vyvrtávání",
-    "written_hash": "92b8a18e5639b4d03d907cea17422ffcbf9bc6d364aa6bdff3d21b505c83fd87"
+    "written_hash": "a615de12e006b060c365339f3f10f5c37f4f20166a2b508a9280d3e59cd01172"
   },
   "obrabeni/zaklady/geometrie-britu": {
     "badge": true,
@@ -444,15 +457,15 @@
   "obrabeni/zaklady/index": {
     "badge": true,
     "category": "obrabeni",
-    "content_hash": "6c89a1e6fc584f8c55041cbeff66e418e5026ee5d2d23ddb512607424278d401",
+    "content_hash": "27795f2cd2558d11f9c811f5b5a760712c51fa381dbb30a98a1941e2e7fa06e8",
     "file": "obrabeni/zaklady/index.html",
     "first_seen": "2026-11-09",
     "hash_version": 2,
-    "last_changed": "2026-12-02",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Zpřístupněna kapitola Geometrie břitu.",
     "title": "Základy obrábění",
-    "written_hash": "ffee1677b4cc374601473cf6941a2bac91f3c26b7435e509dfd43f4929e24f1e"
+    "written_hash": "80befb8479f9ab894f8e50eea1712211c1ce73b95e24d57d079e97bf449d4031"
   },
   "obrabeni/zaklady/nastrojove-materialy": {
     "badge": true,
@@ -574,15 +587,15 @@
   "obrabeni/zavity/index": {
     "badge": true,
     "category": "obrabeni",
-    "content_hash": "3b8a5f5cea1bd5f7718b2bfe69a1d975745ce7f2287739b9d5a383fc0d32bb82",
+    "content_hash": "45671ed0478cb5bd0fc7ad3e450aaf14d5b308e1c4f0d7a72fba8807043e6bab",
     "file": "obrabeni/zavity/index.html",
     "first_seen": "2026-11-09",
     "hash_version": 2,
-    "last_changed": "2026-11-24",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník skupiny s kapitolami o obrábění a tváření závitů.",
     "title": "Výroba závitů",
-    "written_hash": "899925a3c680983bb49c85faaced4eaf0f65aa0747a32b320c5b4e3acf068681"
+    "written_hash": "cb3debf924f497db962469c651285e9a2c4c13ac6a1e74a17e6f2db3891824a1"
   },
   "obrabeni/zavity/kontrola": {
     "badge": true,
@@ -652,15 +665,15 @@
   "odlevani/forma/index": {
     "badge": true,
     "category": "odlevani",
-    "content_hash": "c77391698ab5e48f019bcb348588c4e74e8558a3f8b469516e91a22b229d0fde",
+    "content_hash": "9cbf08747b240afcc534d3781ffab67ac8c41c7cc0f8237adb81514a83dff812",
     "file": "odlevani/forma/index.html",
     "first_seen": "2026-09-20",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník skupiny: modely, formovací směsi, formování a jádra.",
     "title": "Model a písková forma",
-    "written_hash": "60608d8278f4efae6babb83b1f8d88867c4e8bde140139d7fc8122d3c9cc088c"
+    "written_hash": "375d12b84464d5aa913420073c2a7723d388dde016474a6fe5404bda42206a11"
   },
   "odlevani/forma/jadra": {
     "badge": true,
@@ -717,28 +730,28 @@
   "odlevani/index": {
     "badge": true,
     "category": "odlevani",
-    "content_hash": "bced060528e33862c733c5b2b2ca76296e288aa7276e1c97ef37b929679f9fa3",
+    "content_hash": "b6acbcaff336f585f53a010894a0b5027d9b875ac49a02023069c6d1100e0e30",
     "file": "odlevani/index.html",
     "first_seen": "2026-09-20",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Nový rozcestník kapitoly odlévání se čtyřmi skupinami.",
     "title": "Odlévání",
-    "written_hash": "93e05cb413737d02ad21dfe8f0f35b79dade15edce02678b3441041e0ac4d1c6"
+    "written_hash": "1e4bfd24ef204f08432473e0602a2fd593cde8ed9c6c63f5284dafcad87a6ef6"
   },
   "odlevani/specialni/index": {
     "badge": true,
     "category": "odlevani",
-    "content_hash": "0c4639f12a701483d02941854cacb176b98100c3b635f16f9dc8dfe2c529fdb0",
+    "content_hash": "6063ed3c330cbf2cd2e3c2f820d67729e5196c64a6f3959910d2b04fb7a3c1f6",
     "file": "odlevani/specialni/index.html",
     "first_seen": "2026-09-20",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník skupiny: přesné lití, lost foam, kokily, tlak a 3D tisk forem.",
     "title": "Speciální technologie lití",
-    "written_hash": "be91502f58b2c9be2b93222fb21ef1d5184ebe543f6c6e1dbd7bf2c98304dd20"
+    "written_hash": "e56d38713f9f41cc869a673ab4e86949501cbb2ff70a9fa2cd4b0e5f7bf372a8"
   },
   "odlevani/specialni/kokilove-liti": {
     "badge": true,
@@ -795,15 +808,15 @@
   "odlevani/tuhnuti/index": {
     "badge": true,
     "category": "odlevani",
-    "content_hash": "335c2e7e20d80536a04bf7a1530719cd4e19a36c09bd22d0a73d073737acf112",
+    "content_hash": "03b1c21633170739e1f68469bf606fd628123d734eda01b37bb184fea3eb4179",
     "file": "odlevani/tuhnuti/index.html",
     "first_seen": "2026-09-20",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník skupiny: vtoková soustava, nálitky, technologičnost a vady.",
     "title": "Plnění, tuhnutí a vady",
-    "written_hash": "8050b6318bb8e7e94f9f82d944171fc7f0f75129d72fc9de2b5385e674b19429"
+    "written_hash": "a7cfa3e769a3f524151d23dd84d249e68809d4249d61d43c621fb0ec2794b46c"
   },
   "odlevani/tuhnuti/nalitky": {
     "badge": true,
@@ -860,15 +873,15 @@
   "odlevani/zaklady/index": {
     "badge": true,
     "category": "odlevani",
-    "content_hash": "9864f14bf04f137f61ba39819fad7b8f3c927817c2c6619b7c3adb9d19ea035e",
+    "content_hash": "9c549d92c2a421765bfc43e94b3c5c6f831961756137fd929dcabe5eaf721011",
     "file": "odlevani/zaklady/index.html",
     "first_seen": "2026-09-20",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník skupiny: pojmy, slévárenské vlastnosti slitin a tavení.",
     "title": "Základy slévárenství",
-    "written_hash": "d839c631e6546f68bf709a0e5d9cb6f26ada245be1fddba80fe925c2cb93b230"
+    "written_hash": "54276c88fd78fe4aece5969505dceea7ed3230042c4ec86e5ddb78477dcc538f"
   },
   "odlevani/zaklady/taveni": {
     "badge": true,
@@ -951,15 +964,15 @@
   "praskova-metalurgie/index": {
     "badge": true,
     "category": "praskova-metalurgie",
-    "content_hash": "53f70b40db2230a81a39e3fa95886c2a33b1b3a6c7cc21dcc94ec18107d339f5",
+    "content_hash": "1fe15b89ddedf5030ce197b71f5f5bad5c1b4ba945f7c44a5ec4b71408f118c5",
     "file": "praskova-metalurgie/index.html",
     "first_seen": "2026-08-31",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník kapitoly — úvodní stránka a pět kroků postupu výroby.",
     "title": "Prášková metalurgie",
-    "written_hash": "2a5cbc9c42586c2132092d7ce9952a3881b4624b242e816d0207877e681d9fc1"
+    "written_hash": "3dc8973a16b5f8667ab80c74f924136b660078de11954f9a6cd01a3881c12501"
   },
   "praskova-metalurgie/kovove-prasky-vyroba-a-vlastnosti": {
     "badge": true,
@@ -1003,28 +1016,28 @@
   "svarovani/index": {
     "badge": true,
     "category": "svarovani",
-    "content_hash": "b9fe81a2dcc8e5922b9ee29e1f4004268d0ce9e09e9c61b57c87e57da814f186",
+    "content_hash": "11bdfd750e9052e56280eca9fc6e78a6ac4c59afddf7bfd7a0dad00213cc1543",
     "file": "svarovani/index.html",
     "first_seen": "2026-11-03",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník nové kapitoly se skupinami Základy svařování, Tavné svařování, Tlakové svařování a Příbuzné technologie.",
     "title": "Svařování",
-    "written_hash": "d07fdb539d3c1df93b13938fa024309abd583b6f70681534926ce5d6781a15c5"
+    "written_hash": "973d59a62a9acf843dce5741f8455d90338dccc80ec068686ed437ee7c708fb4"
   },
   "svarovani/pribuzne/index": {
     "badge": true,
     "category": "svarovani",
-    "content_hash": "ef44edaf62ce3e49513168aa0b38e67514be1a8b05ae3baa3cafcee658653e5a",
+    "content_hash": "471362a72dc0fff67078e9034d4d957e10911e2cf147248a4fa7c2fc28d2b945",
     "file": "svarovani/pribuzne/index.html",
     "first_seen": "2026-11-03",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník skupiny s kapitolami o pájení, navařování a žárových nástřicích.",
     "title": "Příbuzné technologie",
-    "written_hash": "13f9085e2d24238d33293e54312c8451721cdd94757448c93134776462a3e2c1"
+    "written_hash": "fb3ccea70724f0118a3f675a0028bb694fa740d64f625cc04dec83ec7d4746ba"
   },
   "svarovani/pribuzne/navarovani-nastriky": {
     "badge": true,
@@ -1068,15 +1081,15 @@
   "svarovani/tavne/index": {
     "badge": true,
     "category": "svarovani",
-    "content_hash": "12fcf65f04be7375acab2ce7a472efdf916bcbb6bf10f9d8d6b812ea3bcac08d",
+    "content_hash": "07a32e8c54dff941d286bf97d3e75ea8999218fb6c9faadb3190bb2959d89c99",
     "file": "svarovani/tavne/index.html",
     "first_seen": "2026-11-03",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník skupiny s kapitolami o elektrickém oblouku, obloukových metodách a svařování plamenem.",
     "title": "Tavné svařování",
-    "written_hash": "de77d2b75a4aabbe09b7c5d16d9d2990f0707a67a51ed773176b471139bc7a0d"
+    "written_hash": "d8ea1a9ee1125892e1bb467ae914154875ea48180c613d37b4dc05a12c87e6cf"
   },
   "svarovani/tavne/mig-mag": {
     "badge": true,
@@ -1159,15 +1172,15 @@
   "svarovani/tlakove/index": {
     "badge": true,
     "category": "svarovani",
-    "content_hash": "2b3e0241abf5c17b4c9bff872382ec013fd341d7ffc6936a59974702fbd8bf6c",
+    "content_hash": "9906072d62a6af5385f82d0e4dea36e661b7bb1b0e2c142064e443a413325678",
     "file": "svarovani/tlakove/index.html",
     "first_seen": "2026-11-03",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník skupiny s kapitolami o odporovém svařování, svařování třením a ostatních tlakových metodách.",
     "title": "Tlakové svařování",
-    "written_hash": "c812abcf063443396d83d2f7e58aca4dc7344deccab08f8358507afedbf9fea5"
+    "written_hash": "53c7b371409f2f67833c8e07c0429610caddb878c3a8d9ebb9b46bd686a388b7"
   },
   "svarovani/tlakove/odporove": {
     "badge": true,
@@ -1211,15 +1224,15 @@
   "svarovani/zaklady/index": {
     "badge": true,
     "category": "svarovani",
-    "content_hash": "20033e4ab8a27cabac9a0b28eb1050beb9386c78e888c5777f39b0f16d95afb4",
+    "content_hash": "aaa607cac0f949c2c5c03c482369ec5d8911831fc9ade603886f6e077e58b90f",
     "file": "svarovani/zaklady/index.html",
     "first_seen": "2026-11-03",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník skupiny s kapitolami o principu a rozdělení metod, svarovém spoji, metalurgii svaru, pnutí a vadách.",
     "title": "Základy svařování",
-    "written_hash": "066894c4799baa119634c5c1f3fe381e337defc9d7e4dfaa8b298145f2ddbc2e"
+    "written_hash": "530d764635cf4b7af131dcf9f0351bffd45e3f242494ca64177cf6258d8227ae"
   },
   "svarovani/zaklady/metalurgie-svaru": {
     "badge": true,
@@ -1289,15 +1302,15 @@
   "tvareni-za-tepla/deleni-a-ohrev/index": {
     "badge": true,
     "category": "tvareni-za-tepla",
-    "content_hash": "d8b7df1f7cc21798d6c1f1913d414b93ecbc3984984f7f139ca6e35b9ba79313",
+    "content_hash": "c4fc0627f84f464cbd1075b53ec67fdc94b1fbdac3bae9ac065775ce948b613d",
     "file": "tvareni-za-tepla/deleni-a-ohrev/index.html",
     "first_seen": "2026-09-20",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Nový rozcestník kapitoly o přípravě přířezů pro kování.",
     "title": "Dělení a ohřev materiálu",
-    "written_hash": "5ba002f79bb5a4a5d733cb82f6eebcb8028a904694c0e5e3534fb3b4eb0056e8"
+    "written_hash": "1b7e8e74fc091cf27aae8e2f79c29a19e55faed0cd83b23556376d79b948813b"
   },
   "tvareni-za-tepla/deleni-a-ohrev/mereni-teploty": {
     "badge": true,
@@ -1354,15 +1367,15 @@
   "tvareni-za-tepla/index": {
     "badge": false,
     "category": "tvareni-za-tepla",
-    "content_hash": "99958000315cfea84d053ddcbf4eea86a9492a29eeaefcf847bcdc297aa59ce3",
+    "content_hash": "de7e475bb50964132151d120433ae4cb378b163c37fc5eef7e1d68b8842c36bc",
     "file": "tvareni-za-tepla/index.html",
     "first_seen": "2026-08-09",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Přibyla karta Tváření za studena.",
     "title": "Rozdělení tváření",
-    "written_hash": "99958000315cfea84d053ddcbf4eea86a9492a29eeaefcf847bcdc297aa59ce3"
+    "written_hash": "de7e475bb50964132151d120433ae4cb378b163c37fc5eef7e1d68b8842c36bc"
   },
   "tvareni-za-tepla/kovani/buchar-a-lis": {
     "badge": false,
@@ -1380,15 +1393,15 @@
   "tvareni-za-tepla/kovani/index": {
     "badge": false,
     "category": "tvareni-za-tepla",
-    "content_hash": "15c8b4281a36ff83e6f0007c57764ce104024b2cf87b91e87775b074312b5103",
+    "content_hash": "4b8bdd80b08cab604f6ad7a05baffe510fe42d04cf80d1bebd54d858aecd9b51",
     "file": "tvareni-za-tepla/kovani/index.html",
     "first_seen": "2026-08-09",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Kapitoly mají štítek typu obsahu a sjednocenou velikost karet.",
     "title": "Kování a válcování",
-    "written_hash": "15c8b4281a36ff83e6f0007c57764ce104024b2cf87b91e87775b074312b5103"
+    "written_hash": "4b8bdd80b08cab604f6ad7a05baffe510fe42d04cf80d1bebd54d858aecd9b51"
   },
   "tvareni-za-tepla/kovani/kalibrovane-valcovani-profilu": {
     "badge": false,
@@ -1510,15 +1523,15 @@
   "tvareni-za-tepla/teplota-rekrystalizace/index": {
     "badge": false,
     "category": "tvareni-za-tepla",
-    "content_hash": "aece0f2c8b6ed94ccb19b2a0b635f2380ef5f46c38176450def54e60acd1ccf7",
+    "content_hash": "7272cfad886027dd981fe61eb0e2cb4b1ab8e05f1d18a9deaa1050ec0dfe0be8",
     "file": "tvareni-za-tepla/teplota-rekrystalizace/index.html",
     "first_seen": "2026-08-09",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Kapitoly mají štítek typu obsahu a sjednocenou velikost karet.",
     "title": "Teplota rekrystalizace",
-    "written_hash": "aece0f2c8b6ed94ccb19b2a0b635f2380ef5f46c38176450def54e60acd1ccf7"
+    "written_hash": "7272cfad886027dd981fe61eb0e2cb4b1ab8e05f1d18a9deaa1050ec0dfe0be8"
   },
   "tvareni-za-tepla/teplota-rekrystalizace/proc-se-tvari-nad-tr": {
     "badge": false,
@@ -1575,15 +1588,15 @@
   "tvareni-za-tepla/tvareni-za-studena/index": {
     "badge": false,
     "category": "tvareni-za-tepla",
-    "content_hash": "88fb4898fa5841cd538fc8bb84d0d7f46749b2bee9d7f92e60f7547dcd4600bb",
+    "content_hash": "b6f63cac64297857b75d1d4759cd199a6cf6c359b73ec2e69aab2aba7e11b783",
     "file": "tvareni-za-tepla/tvareni-za-studena/index.html",
     "first_seen": "2026-08-09",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník nové sekce o tváření pod teplotou rekrystalizace.",
     "title": "Tváření za studena",
-    "written_hash": "88fb4898fa5841cd538fc8bb84d0d7f46749b2bee9d7f92e60f7547dcd4600bb"
+    "written_hash": "b6f63cac64297857b75d1d4759cd199a6cf6c359b73ec2e69aab2aba7e11b783"
   },
   "tvareni-za-tepla/tvareni-za-studena/nekonvencni-metody": {
     "badge": true,
@@ -1692,15 +1705,15 @@
   "tvareni-za-tepla/vady/index": {
     "badge": false,
     "category": "tvareni-za-tepla",
-    "content_hash": "ab40b5d4ff58cc4db99457be66bbbe7256abb7f2effa878fe959b880ac5ad59f",
+    "content_hash": "0f57d30a9abf4606ab27babc2aa895e88b57dab42a857377585bc7060259fe59",
     "file": "tvareni-za-tepla/vady/index.html",
     "first_seen": "2026-08-09",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Nový úvodní text o roli teploty rekrystalizace.",
     "title": "Vady při tváření",
-    "written_hash": "ab40b5d4ff58cc4db99457be66bbbe7256abb7f2effa878fe959b880ac5ad59f"
+    "written_hash": "0f57d30a9abf4606ab27babc2aa895e88b57dab42a857377585bc7060259fe59"
   },
   "tvareni-za-tepla/vady/nerovnomerna-deformace": {
     "badge": false,
@@ -1822,15 +1835,15 @@
   "tvareni-za-tepla/zmeny-struktury/index": {
     "badge": false,
     "category": "tvareni-za-tepla",
-    "content_hash": "23f8f2939fb730076ea01b5ac4f0d51948a06310b9a413466fbca522ac3939f5",
+    "content_hash": "4f99858f3731fa1180143d9946010836d7d01d625d483f5ca8d995eba0e87a96",
     "file": "tvareni-za-tepla/zmeny-struktury/index.html",
     "first_seen": "2026-08-09",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Kapitoly mají štítek typu obsahu a sjednocenou velikost karet.",
     "title": "Změny struktury",
-    "written_hash": "23f8f2939fb730076ea01b5ac4f0d51948a06310b9a413466fbca522ac3939f5"
+    "written_hash": "4f99858f3731fa1180143d9946010836d7d01d625d483f5ca8d995eba0e87a96"
   },
   "tvareni-za-tepla/zmeny-struktury/rekrystalizace": {
     "badge": false,
@@ -1900,15 +1913,15 @@
   "vnitrni-stavba-kovu-a-tz/index": {
     "badge": false,
     "category": "vnitrni-stavba-kovu-a-tz",
-    "content_hash": "491280b5a01a3eb70f490db6444bc439eb30e5ff2cdfada20cd9f2b6a7ef6a5b",
+    "content_hash": "aab776078933b7dc2a7045d4dcca312cec712c0dc207681c6937f39aed8c7ad9",
     "file": "vnitrni-stavba-kovu-a-tz/index.html",
     "first_seen": "2026-08-09",
     "hash_version": 2,
-    "last_changed": "2026-11-24",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Zadání AI kvízu sjednoceno na metalografii a eutektoidní obsah uhlíku 0,765 %.",
     "title": "Vnitřní stavba kovů a TZ",
-    "written_hash": "491280b5a01a3eb70f490db6444bc439eb30e5ff2cdfada20cd9f2b6a7ef6a5b"
+    "written_hash": "aab776078933b7dc2a7045d4dcca312cec712c0dc207681c6937f39aed8c7ad9"
   },
   "vnitrni-stavba-kovu-a-tz/krystalove-mrizky/bodove-poruchy-mrizky": {
     "badge": false,
@@ -2303,93 +2316,93 @@
   "znaceni-oceli/csn-en": {
     "badge": true,
     "category": "znaceni-oceli",
-    "content_hash": "ff400554d4228ad5d0c5592e0ac1358fcbb69d5dd5c0bd3acab4850c8c5f17c2",
+    "content_hash": "3eac3677d06b13210d2b24aec4a784d98219ea304fac3b7e680a07daa755768b",
     "file": "znaceni-oceli/csn-en.html",
     "first_seen": "2026-09-20",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozbor libovolné značky a převod na staré české číslo.",
     "title": "Univerzální dekodér a převodník ČSN",
-    "written_hash": "b9ebe1c2fa9859d90dccb707f44d57ff6e259bc179dbfb3d662daf90d7c6eac2"
+    "written_hash": "99819d5eb18647ef67c82f0bb394094a6b7d1d2605c947f9d361f03db56c0a02"
   },
   "znaceni-oceli/index": {
     "badge": true,
     "category": "znaceni-oceli",
-    "content_hash": "b892daa68fa1721fb3f0989da954287ddd5a18cf1ce4182641107de2a4b82cd3",
+    "content_hash": "eaf29a80386d54747cdf462c8a149428f9b56848c08758b0f04fc131cafcec4b",
     "file": "znaceni-oceli/index.html",
     "first_seen": "2026-09-20",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Nový rozcestník kapitoly značení ocelí dle EN.",
     "title": "Značení ocelí",
-    "written_hash": "69dc286b81d275c6486ee51c8a16e835435af9b6d3858dbd18e9bfd1e21bf230"
+    "written_hash": "2cc69cf69a1fcc2cb15a91bd8b1237ecc64173df65af7ba44ca64ad4dec4d3b6"
   },
   "znaceni-oceli/podle-pouziti": {
     "badge": true,
     "category": "znaceni-oceli",
-    "content_hash": "2ab93988b62de5798ee64fb709208e1586918fa4874058e9b70fb63812ffadad",
+    "content_hash": "89e4d74b39b574211510fa8d0b0389bf8ab55d767ea46ec61ebb37a040fef93d",
     "file": "znaceni-oceli/podle-pouziti.html",
     "first_seen": "2026-09-20",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Písmena S, P, E, mez kluzu a doplňkové znaky nárazové práce.",
     "title": "Značení podle použití",
-    "written_hash": "c44e7b79679d12f55346086b23a0ac5de6cacbb1aa74d315681c5a64f9074e1c"
+    "written_hash": "b4e74025ee7b150f4caae01e817362976c27c99d0214e3d031050632b0944f74"
   },
   "znaceni-oceli/podle-slozeni": {
     "badge": true,
     "category": "znaceni-oceli",
-    "content_hash": "9fb5eae0921b0ab512f36a676317112da723f10f224fdd2d9119a79b50c47457",
+    "content_hash": "fc05fe0b500ca2cfe43de350c844b75da03f18fd8b4f7bb805b00540925a534d",
     "file": "znaceni-oceli/podle-slozeni.html",
     "first_seen": "2026-09-20",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Uhlík, legující prvky, přepočtové faktory a vysokolegované oceli.",
     "title": "Značení podle složení",
-    "written_hash": "c65d7944e83751152135639af7e576ee6f17ef2876f8347414880c1ff4bd0244"
+    "written_hash": "5ecfe3cd3c34190b1a6eb8ebe5fe8695e8b981016a96d762623ed0564c8d18bd"
   },
   "znaceni-oceli/rozcestnik": {
     "badge": true,
     "category": "znaceni-oceli",
-    "content_hash": "6b365b677cc01b3371a494fa573f625977d79cf863e69e53aa607602d76d9c8d",
+    "content_hash": "e30898af3f2ef03e0368d765a9913ecbf270c2c1b3e4cb798102ec00933e27e5",
     "file": "znaceni-oceli/rozcestnik.html",
     "first_seen": "2026-09-20",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Klikací mapa, která od tvaru značky dovede ke konkrétní oceli.",
     "title": "Rozcestník značení",
-    "written_hash": "0d4b4b2e39eea877f64258d1e677434e7b25e75f843b78d579f4828be2acfa91"
+    "written_hash": "a74a9ee5a0efb08557a60469ea4ab56b0c3f8d3fafeededa81dd824820d4f3af"
   },
   "zpracovani-polymeru/index": {
     "badge": true,
     "category": "zpracovani-polymeru",
-    "content_hash": "c037221be6b1e79174ce7416c4235965ed20af06e40504db048b23c1398ed086",
+    "content_hash": "df927116fc309113752eb31915f071113cef45189d076bf48f8f566106d8f744",
     "file": "zpracovani-polymeru/index.html",
     "first_seen": "2026-10-11",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník nové kapitoly se skupinami Základy polymerů, Vstřikování, vytlačování, vyfukování a Ostatní technologie.",
     "title": "Zpracování polymerů",
-    "written_hash": "af87eed68a245d2f5b45ba42bfed0b6f3ef1e5562eb56950108504e168aec7e2"
+    "written_hash": "51d8e82132db9559445e1b10d3f386c1cbbccdcfe1ea67da0720c20fb251b21f"
   },
   "zpracovani-polymeru/ostatni/index": {
     "badge": true,
     "category": "zpracovani-polymeru",
-    "content_hash": "ee9999e7d26d6183be5fff7254b091c88241a83c82e70b08a5f57b8a12f2e007",
+    "content_hash": "8e2e0c7a1f5ce8590695a5399cacc950315c6e9b5116c8d29e0dff32bc1bf271",
     "file": "zpracovani-polymeru/ostatni/index.html",
     "first_seen": "2026-10-11",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník skupiny s kapitolami o kalandrování, vakuovém tváření, lisování a přetlačování, odlévání a máčení.",
     "title": "Ostatní technologie",
-    "written_hash": "271c16c59a7ab51cc496e0174f7a84efe42541d06acb16a4e8e1016b6025a890"
+    "written_hash": "62d0382ce7ca2e2c398d5e1b038f62331535f71770f81285da52d0c2061b31a5"
   },
   "zpracovani-polymeru/ostatni/kalandrovani": {
     "badge": true,
@@ -2446,15 +2459,15 @@
   "zpracovani-polymeru/vstrikovani-vytlacovani/index": {
     "badge": true,
     "category": "zpracovani-polymeru",
-    "content_hash": "f165036879c439e143d95d0a3bb6e531909280d9b39c67f7699ba01ad18ddf31",
+    "content_hash": "6ee3f3a94b23baef06174327297da982e33324e6c9061d9048806efd1dd15fd3",
     "file": "zpracovani-polymeru/vstrikovani-vytlacovani/index.html",
     "first_seen": "2026-10-11",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník skupiny s kapitolami o vstřikování, vadách výstřiků, vytlačování a vyfukování.",
     "title": "Vstřikování, vytlačování, vyfukování",
-    "written_hash": "35026020b19dc983f55a7c468c6e1bf6c7316669d65c5748dfdacb884b0af0d0"
+    "written_hash": "322b166e2a835a7f9a96249af9a0d6b52ee9b132e3dff18740f3186ad586d722"
   },
   "zpracovani-polymeru/vstrikovani-vytlacovani/specialni-vstrikovani": {
     "badge": true,
@@ -2537,15 +2550,15 @@
   "zpracovani-polymeru/zaklady/index": {
     "badge": true,
     "category": "zpracovani-polymeru",
-    "content_hash": "a289c614415ebf8fea8e1101a6c9df454fd67d0d4ce8f000e12c4dfbe2031800",
+    "content_hash": "865dfa74ce2512d7c333b64e4b39f160c201b3e312f353e1d3f147df53d7a7b5",
     "file": "zpracovani-polymeru/zaklady/index.html",
     "first_seen": "2026-10-11",
     "hash_version": 2,
-    "last_changed": "2026-11-09",
+    "last_changed": "2026-12-14",
     "locked": false,
     "note": "Rozcestník skupiny s kapitolami o rozdělení a struktuře, vlastnostech a přísadách, termomechanické křivce, přípravě materiálu a identifikaci plastů.",
     "title": "Základy polymerů",
-    "written_hash": "081cf4268377ceb682a21f6ed65b83224e51981492c98732346a66e578fc0c9b"
+    "written_hash": "84372a766ec799fdec54c0e028846e5d901683aa40e3ed2f8e825918b15c5697"
   },
   "zpracovani-polymeru/zaklady/priprava-materialu": {
     "badge": true,
